@@ -1,0 +1,2 @@
+ALTER TABLE public.profiles ALTER COLUMN access_requested_at SET DEFAULT now();
+UPDATE public.profiles SET access_requested_at = COALESCE(access_requested_at, created_at) WHERE access_requested_at IS NULL;

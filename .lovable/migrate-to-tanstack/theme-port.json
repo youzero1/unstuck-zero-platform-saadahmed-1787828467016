@@ -1,0 +1,32 @@
+{
+  "customizations": [
+    { "token": "--font-summon (Pixelify Sans brand var)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "font-sans / font-serif / font-pixel families", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": ":root/.theme-light HSL token block", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ".theme-dark HSL token block", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ".theme-retro HSL token block", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ".theme-terminal HSL token block", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ".theme-calm HSL token block", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--color-copper", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "container (center, 2rem padding, 1200px cap)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "accordion-down/accordion-up keyframes + animations", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "fade-in keyframes + animation", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "marquee keyframes + animation", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "base layer (border-border, body bg/fg/font, h1-h3 pixel)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "font-pixel utility", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "editorial-card / editorial-card-hover utilities", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "pill-button / pill-tag utilities", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "dot-online / dot-offline utilities", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "hero-gradient utility", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "pulse-glow keyframes + .animate-pulse-glow", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "theme-terminal Fira Code override + CRT scanlines + glow rules", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "theme-retro CRT scanline overlay", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "scrollbar hiding rules", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "PWA standalone safe-area + portrait-lock media queries", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "builder-ios-fix + html/body/#root base sizing", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Sandpack .sp-* fill rules", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "reveal-init/reveal-in entrance motion + reduced-motion", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "Reader Mode [data-reader] rule set", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "mobile overflow prevention media query", "source": "src/index.css", "reappliedIn": "src/styles.css" }
+  ]
+}

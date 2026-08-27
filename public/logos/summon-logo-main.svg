@@ -1,0 +1,59 @@
+<svg width="400" height="120" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A0A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A1A1A;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F97316;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EA580C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main background -->
+  <rect width="400" height="120" rx="12" fill="url(#bgGradient)"/>
+  
+  <!-- PIXEL Mascot -->
+  <g transform="translate(20, 20)">
+    <!-- PIXEL robot body -->
+    <rect x="0" y="24" width="32" height="32" fill="url(#orangeGradient)"/>
+    <!-- PIXEL robot head -->
+    <rect x="4" y="8" width="24" height="24" fill="url(#orangeGradient)"/>
+    <!-- Eyes -->
+    <rect x="8" y="12" width="4" height="4" fill="#000"/>
+    <rect x="20" y="12" width="4" height="4" fill="#000"/>
+    <!-- Antenna -->
+    <rect x="14" y="4" width="4" height="8" fill="url(#orangeGradient)"/>
+    <rect x="12" y="0" width="8" height="4" fill="url(#orangeGradient)"/>
+    <!-- Arms -->
+    <rect x="-8" y="28" width="12" height="8" fill="url(#orangeGradient)"/>
+    <rect x="28" y="28" width="12" height="8" fill="url(#orangeGradient)"/>
+    <!-- Legs -->
+    <rect x="4" y="56" width="8" height="12" fill="url(#orangeGradient)"/>
+    <rect x="20" y="56" width="8" height="12" fill="url(#orangeGradient)"/>
+  </g>
+  
+  <!-- SUMMON Text -->
+  <text x="80" y="45" font-family="'Inter', system-ui, sans-serif" font-size="32" font-weight="bold" fill="url(#orangeGradient)">SUMMON</text>
+  
+  <!-- Tagline -->
+  <text x="80" y="70" font-family="Inter, sans-serif" font-size="14" fill="#888">Build with AI. Stuck? Summon a dev.</text>
+  
+  <!-- Code brackets decoration -->
+  <text x="320" y="45" font-family="'Inter', system-ui, sans-serif" font-size="24" fill="url(#orangeGradient)">&lt;/&gt;</text>
+  
+  <!-- Subtle glow effect -->
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Apply glow to main text -->
+  <text x="80" y="45" font-family="'Inter', system-ui, sans-serif" font-size="32" font-weight="bold" fill="url(#orangeGradient)" filter="url(#glow)" opacity="0.3">SUMMON</text>
+</svg>

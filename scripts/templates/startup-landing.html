@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velocity — Ship Faster</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --text: #111111; --text2: #555555; --text3: #888888;
+  --bg: #FFFFFF; --surface: #F9FAFB; --border: #E5E7EB;
+  --accent: #111111; --accent2: #6366F1; --accent3: #8B5CF6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+.fade-in { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Navbar */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0; transition: all .3s; }
+.nav.scrolled { background: rgba(255,255,255,.85); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--border); padding: 12px 0; }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 18px; font-weight: 800; letter-spacing: -.5px; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--text2); font-size: 14px; font-weight: 500; transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { padding: 8px 20px; border-radius: 8px; background: var(--accent); color: white; font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: all .15s; text-decoration: none; }
+.nav-cta:hover { opacity: .85; transform: translateY(-1px); }
+
+/* Hero */
+.hero { padding: 160px 24px 80px; text-align: center; max-width: 900px; margin: 0 auto; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 100px; border: 1px solid var(--border); font-size: 13px; color: var(--text2); margin-bottom: 24px; background: var(--surface); }
+.hero-badge span { color: var(--accent2); font-weight: 600; }
+.hero h1 { font-size: clamp(40px, 7vw, 72px); font-weight: 800; letter-spacing: -2px; line-height: 1.05; margin-bottom: 20px; }
+.hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 18px; color: var(--text2); max-width: 560px; margin: 0 auto 32px; line-height: 1.6; }
+.hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { padding: 14px 32px; border-radius: 12px; background: var(--accent); color: white; font-size: 15px; font-weight: 600; border: none; cursor: pointer; transition: all .15s; text-decoration: none; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+.btn-secondary { padding: 14px 32px; border-radius: 12px; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; border: 1px solid var(--border); cursor: pointer; transition: all .15s; text-decoration: none; }
+.btn-secondary:hover { border-color: var(--text3); }
+.hero-mockup { margin-top: 60px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); aspect-ratio: 16/9; max-width: 800px; margin-left: auto; margin-right: auto; overflow: hidden; position: relative; box-shadow: 0 24px 48px rgba(0,0,0,.08); }
+.mockup-bar { height: 40px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; padding: 0 14px; }
+.mockup-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.mockup-content { padding: 20px; display: grid; grid-template-columns: 1fr 2fr; gap: 16px; height: calc(100% - 40px); }
+.mockup-sidebar { background: white; border-radius: 8px; border: 1px solid var(--border); }
+.mockup-main { background: white; border-radius: 8px; border: 1px solid var(--border); display: grid; grid-template-rows: auto 1fr; gap: 12px; padding: 16px; }
+.mockup-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mockup-card { background: var(--surface); border-radius: 6px; padding: 12px; }
+.mockup-bar-chart { background: var(--surface); border-radius: 6px; display: flex; align-items: end; gap: 8px; padding: 16px; }
+.mockup-bar-item { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(to top, var(--accent2), var(--accent3)); min-height: 20px; }
+
+/* Logos */
+.logos { padding: 60px 24px; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.logos-label { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--text3); margin-bottom: 28px; }
+.logos-grid { display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; opacity: .4; }
+.logos-grid span { font-size: 20px; font-weight: 700; letter-spacing: -.5px; }
+
+/* Features */
+.features { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+.section-label { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent2); font-weight: 600; margin-bottom: 12px; text-align: center; }
+.section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; text-align: center; margin-bottom: 16px; }
+.section-desc { text-align: center; color: var(--text2); max-width: 560px; margin: 0 auto 48px; font-size: 16px; line-height: 1.6; }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature-card { padding: 32px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); transition: all .2s; }
+.feature-card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(99,102,241,.08); }
+.feature-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--accent2), var(--accent3)); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: white; }
+.feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.feature-card p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+/* Bento */
+.bento { padding: 0 24px 100px; max-width: 1200px; margin: 0 auto; }
+.bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 240px 240px; gap: 16px; }
+.bento-card { border-radius: 16px; border: 1px solid var(--border); padding: 28px; overflow: hidden; position: relative; background: var(--surface); transition: all .2s; }
+.bento-card:hover { border-color: #CBD5E1; }
+.bento-card.wide { grid-column: span 2; }
+.bento-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.bento-card p { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.bento-visual { position: absolute; bottom: 0; right: 0; width: 60%; height: 60%; opacity: .15; }
+
+/* Pricing */
+.pricing { padding: 100px 24px; background: var(--surface); }
+.pricing-inner { max-width: 1000px; margin: 0 auto; }
+.toggle-wrap { display: flex; justify-content: center; margin-bottom: 48px; gap: 12px; align-items: center; font-size: 14px; font-weight: 500; }
+.toggle { width: 48px; height: 26px; border-radius: 13px; background: var(--border); cursor: pointer; position: relative; transition: background .2s; }
+.toggle.active { background: var(--accent2); }
+.toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: white; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.toggle.active::after { transform: translateX(22px); }
+.save-badge { font-size: 11px; background: rgba(99,102,241,.1); color: var(--accent2); padding: 2px 8px; border-radius: 100px; font-weight: 600; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.price-card { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 32px; position: relative; }
+.price-card.popular { border-color: var(--accent2); box-shadow: 0 8px 32px rgba(99,102,241,.12); }
+.price-card.popular::before { content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent2); color: white; font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 100px; }
+.price-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.price-desc { font-size: 13px; color: var(--text3); margin-bottom: 20px; }
+.price-amount { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
+.price-amount span { font-size: 14px; font-weight: 500; color: var(--text3); letter-spacing: 0; }
+.price-features { list-style: none; margin: 24px 0; display: flex; flex-direction: column; gap: 10px; }
+.price-features li { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 8px; }
+.price-features li::before { content: '✓'; color: var(--accent2); font-weight: 700; font-size: 14px; }
+.price-btn { display: block; width: 100%; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; transition: all .15s; border: none; }
+.price-btn.primary { background: var(--accent); color: white; }
+.price-btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.price-btn:hover { transform: translateY(-1px); }
+
+/* Testimonials */
+.testimonials { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testimonial { padding: 28px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+.testimonial-text { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 20px; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.testimonial-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent2), var(--accent3)); }
+.testimonial-name { font-size: 13px; font-weight: 600; }
+.testimonial-role { font-size: 12px; color: var(--text3); }
+
+/* Footer */
+.footer { background: var(--accent); color: white; padding: 60px 24px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+.footer-brand { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+.footer-desc { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.6; max-width: 280px; }
+.footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; opacity: .5; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,.7); text-decoration: none; padding: 4px 0; transition: color .15s; }
+.footer-col a:hover { color: white; }
+.footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12px; color: rgba(255,255,255,.4); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .features-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .bento-card.wide { grid-column: span 1; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">velocity</div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#">Docs</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🚀 <span>New:</span> v2.0 just launched — see what's new</div>
+  <h1>Build and ship<br>products <em>10x faster</em></h1>
+  <p>The modern development platform that helps teams prototype, iterate, and deploy with unprecedented speed.</p>
+  <div class="hero-buttons">
+    <a href="#" class="btn-primary">Start Building Free →</a>
+    <a href="#" class="btn-secondary">Watch Demo</a>
+  </div>
+  <div class="hero-mockup">
+    <div class="mockup-bar"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+    <div class="mockup-content">
+      <div class="mockup-sidebar"></div>
+      <div class="mockup-main">
+        <div class="mockup-cards"><div class="mockup-card"></div><div class="mockup-card"></div><div class="mockup-card"></div></div>
+        <div class="mockup-bar-chart" id="mockup-bars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos">
+  <div class="logos-label">Trusted by innovative teams</div>
+  <div class="logos-grid">
+    <span>Vercel</span><span>Linear</span><span>Notion</span><span>Stripe</span><span>Figma</span><span>Raycast</span>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-label fade-in">Features</div>
+  <h2 class="section-title fade-in">Everything you need to ship</h2>
+  <p class="section-desc fade-in">From prototype to production in minutes, not months. Velocity gives your team the tools to move fast without breaking things.</p>
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3>Instant Deploy</h3>
+      <p>Push to production in seconds. Zero-config deployments with automatic SSL, CDN, and edge caching built in.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Enterprise Security</h3>
+      <p>SOC 2 compliant with end-to-end encryption, SSO, audit logs, and fine-grained role-based access control.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg></div>
+      <h3>Real-time Collaboration</h3>
+      <p>Code together in real-time with multiplayer editing, inline comments, and instant preview sharing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bento fade-in">
+  <div class="bento-grid">
+    <div class="bento-card wide"><h3>AI-Powered Code Generation</h3><p>Describe what you want and watch it build itself. Powered by the latest models.</p></div>
+    <div class="bento-card"><h3>Built-in Analytics</h3><p>Track every metric that matters without any setup.</p></div>
+    <div class="bento-card"><h3>Global Edge Network</h3><p>300+ edge locations worldwide. Sub-50ms response times everywhere.</p></div>
+    <div class="bento-card wide"><h3>Seamless Integrations</h3><p>Connect with GitHub, Slack, Linear, Figma, and 100+ other tools your team already uses.</p></div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label fade-in">Pricing</div>
+    <h2 class="section-title fade-in">Simple, transparent pricing</h2>
+    <p class="section-desc fade-in">Start free, scale as you grow. No hidden fees, no surprises.</p>
+    <div class="toggle-wrap">
+      <span>Monthly</span>
+      <div class="toggle" id="billing-toggle" onclick="toggleBilling()"></div>
+      <span>Annual</span>
+      <span class="save-badge">Save 20%</span>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-in">
+        <div class="price-name">Starter</div>
+        <div class="price-desc">Perfect for side projects</div>
+        <div class="price-amount" data-monthly="0" data-annual="0">$0<span>/month</span></div>
+        <ul class="price-features">
+          <li>3 projects</li><li>1 team member</li><li>1GB storage</li><li>Community support</li>
+        </ul>
+        <button class="price-btn secondary">Get Started</button>
+      </div>
+      <div class="price-card popular fade-in">
+        <div class="price-name">Pro</div>
+        <div class="price-desc">For growing teams</div>
+        <div class="price-amount" data-monthly="29" data-annual="23">$29<span>/month</span></div>
+        <ul class="price-features">
+          <li>Unlimited projects</li><li>10 team members</li><li>100GB storage</li><li>Priority support</li><li>Custom domains</li><li>Analytics</li>
+        </ul>
+        <button class="price-btn primary">Get Started</button>
+      </div>
+      <div class="price-card fade-in">
+        <div class="price-name">Enterprise</div>
+        <div class="price-desc">For large organizations</div>
+        <div class="price-amount" data-monthly="99" data-annual="79">$99<span>/month</span></div>
+        <ul class="price-features">
+          <li>Everything in Pro</li><li>Unlimited members</li><li>1TB storage</li><li>SSO / SAML</li><li>Dedicated support</li><li>SLA guarantee</li>
+        </ul>
+        <button class="price-btn secondary">Contact Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-label fade-in">Testimonials</div>
+  <h2 class="section-title fade-in">Loved by developers</h2>
+  <p class="section-desc fade-in">Join thousands of teams already building with Velocity.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial fade-in">
+      <div class="testimonial-text">"Velocity completely transformed our workflow. We went from 2-week sprints to shipping daily. The AI code generation is genuinely magical."</div>
+      <div class="testimonial-author"><div class="testimonial-avatar"></div><div><div class="testimonial-name">Sarah Chen</div><div class="testimonial-role">CTO at Acme Corp</div></div></div>
+    </div>
+    <div class="testimonial fade-in">
+      <div class="testimonial-text">"The real-time collaboration features are best-in-class. Our remote team feels like we're all in the same room. Can't imagine going back."</div>
+      <div class="testimonial-author"><div class="testimonial-avatar"></div><div><div class="testimonial-name">Marcus Rodriguez</div><div class="testimonial-role">Lead Engineer at Globex</div></div></div>
+    </div>
+    <div class="testimonial fade-in">
+      <div class="testimonial-text">"We evaluated 12 platforms before choosing Velocity. Nothing else comes close in terms of developer experience and deployment speed."</div>
+      <div class="testimonial-author"><div class="testimonial-avatar"></div><div><div class="testimonial-name">Emily Nakamura</div><div class="testimonial-role">VP of Engineering at Initech</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">velocity</div>
+      <p class="footer-desc">The modern development platform for teams that ship fast. Built for developers, loved by everyone.</p>
+    </div>
+    <div class="footer-col"><h4>Product</h4><a href="#">Features</a><a href="#">Pricing</a><a href="#">Changelog</a><a href="#">Docs</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Contact</a></div>
+    <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 Velocity Inc. All rights reserved.</div>
+</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Mockup bars
+const bars = document.getElementById('mockup-bars');
+[40,65,45,80,55,70,90,50,75,60,85,95].forEach(h => {
+  const d = document.createElement('div');
+  d.className = 'mockup-bar-item';
+  d.style.height = h + '%';
+  bars.appendChild(d);
+});
+
+// Billing toggle
+let annual = false;
+function toggleBilling() {
+  annual = !annual;
+  document.getElementById('billing-toggle').classList.toggle('active', annual);
+  document.querySelectorAll('.price-amount').forEach(el => {
+    const v = annual ? el.dataset.annual : el.dataset.monthly;
+    el.innerHTML = `$${v}<span>/month</span>`;
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+GRANT INSERT, UPDATE, DELETE, SELECT, TRUNCATE ON public.geo_countries, public.geo_states, public.geo_cities TO sandbox_exec;
+GRANT USAGE, SELECT ON SEQUENCE public.geo_countries_id_seq, public.geo_states_id_seq, public.geo_cities_id_seq TO sandbox_exec;

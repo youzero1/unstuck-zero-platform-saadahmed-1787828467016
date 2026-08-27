@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.guard_event_publish() FROM PUBLIC, anon, authenticated;

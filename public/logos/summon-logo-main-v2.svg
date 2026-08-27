@@ -1,0 +1,52 @@
+<svg width="400" height="120" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A0A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A1A1A;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F97316;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EA580C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main background -->
+  <rect width="400" height="120" rx="12" fill="url(#bgGradient)"/>
+  
+  <!-- PIXEL Mascot - Clean Design -->
+  <g transform="translate(20, 25)">
+    <!-- Head -->
+    <rect x="8" y="0" width="8" height="8" fill="url(#orangeGradient)"/>
+    <rect x="4" y="8" width="16" height="8" fill="url(#orangeGradient)"/>
+    <rect x="0" y="16" width="24" height="8" fill="url(#orangeGradient)"/>
+    
+    <!-- Eyes -->
+    <rect x="8" y="8" width="4" height="4" fill="#000"/>
+    <rect x="16" y="8" width="4" height="4" fill="#000"/>
+    
+    <!-- Body -->
+    <rect x="4" y="24" width="16" height="16" fill="url(#orangeGradient)"/>
+    
+    <!-- Arms -->
+    <rect x="0" y="28" width="4" height="8" fill="url(#orangeGradient)"/>
+    <rect x="20" y="28" width="4" height="8" fill="url(#orangeGradient)"/>
+    
+    <!-- Legs -->
+    <rect x="8" y="40" width="4" height="8" fill="url(#orangeGradient)"/>
+    <rect x="12" y="40" width="4" height="8" fill="url(#orangeGradient)"/>
+    
+    <!-- Feet -->
+    <rect x="4" y="48" width="8" height="4" fill="url(#orangeGradient)"/>
+    <rect x="12" y="48" width="8" height="4" fill="url(#orangeGradient)"/>
+  </g>
+  
+  <!-- SUMMON Text -->
+  <text x="80" y="45" font-family="'Inter', system-ui, sans-serif" font-size="32" font-weight="bold" fill="url(#orangeGradient)">SUMMON</text>
+  
+  <!-- Tagline -->
+  <text x="80" y="70" font-family="Inter, sans-serif" font-size="14" fill="#888">Build with AI. Stuck? Summon a dev.</text>
+  
+  <!-- Code brackets decoration -->
+  <text x="320" y="45" font-family="'Inter', system-ui, sans-serif" font-size="24" fill="url(#orangeGradient)">&lt;/&gt;</text>
+</svg>

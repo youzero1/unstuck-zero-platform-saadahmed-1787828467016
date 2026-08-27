@@ -1,0 +1,53 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <radialGradient id="bgGradientSquare" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" style="stop-color:#1A1A1A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0A0A0A;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="orangeGradientSquare" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F97316;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EA580C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main background -->
+  <rect width="200" height="200" rx="20" fill="url(#bgGradientSquare)"/>
+  
+  <!-- PIXEL Mascot - Centered and Clean -->
+  <g transform="translate(88, 50)">
+    <!-- Head -->
+    <rect x="4" y="0" width="16" height="12" fill="url(#orangeGradientSquare)"/>
+    
+    <!-- Eyes -->
+    <rect x="6" y="3" width="3" height="3" fill="#000"/>
+    <rect x="15" y="3" width="3" height="3" fill="#000"/>
+    
+    <!-- Mouth -->
+    <rect x="9" y="7" width="6" height="2" fill="#000"/>
+    
+    <!-- Body -->
+    <rect x="2" y="12" width="20" height="20" fill="url(#orangeGradientSquare)"/>
+    
+    <!-- Arms -->
+    <rect x="-2" y="16" width="6" height="8" fill="url(#orangeGradientSquare)"/>
+    <rect x="20" y="16" width="6" height="8" fill="url(#orangeGradientSquare)"/>
+    
+    <!-- Legs -->
+    <rect x="6" y="32" width="5" height="12" fill="url(#orangeGradientSquare)"/>
+    <rect x="13" y="32" width="5" height="12" fill="url(#orangeGradientSquare)"/>
+    
+    <!-- Feet -->
+    <rect x="4" y="44" width="7" height="4" fill="url(#orangeGradientSquare)"/>
+    <rect x="13" y="44" width="7" height="4" fill="url(#orangeGradientSquare)"/>
+  </g>
+  
+  <!-- SUMMON Text -->
+  <text x="100" y="135" font-family="'Inter', system-ui, sans-serif" font-size="24" font-weight="bold" fill="url(#orangeGradientSquare)" text-anchor="middle">SUMMON</text>
+  
+  <!-- Tagline -->
+  <text x="100" y="155" font-family="Inter, sans-serif" font-size="10" fill="#888" text-anchor="middle">AI Dev Platform</text>
+  
+  <!-- Code brackets decoration -->
+  <text x="100" y="180" font-family="'Inter', system-ui, sans-serif" font-size="16" fill="url(#orangeGradientSquare)" text-anchor="middle">&lt; / &gt;</text>
+</svg>

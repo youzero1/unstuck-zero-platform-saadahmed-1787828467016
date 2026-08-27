@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON — Curated Essentials</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --text: #111111; --text2: #555555; --text3: #999999;
+  --bg: #FAFAF8; --white: #FFFFFF; --border: #E8E6E3;
+  --accent: #111111;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* Nav */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 100; }
+.nav-left, .nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-left a, .nav-right a { text-decoration: none; color: var(--text2); font-size: 13px; font-weight: 500; letter-spacing: .5px; transition: color .15s; }
+.nav-left a:hover, .nav-right a:hover { color: var(--text); }
+.nav-logo { font-size: 22px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; }
+.cart-btn { position: relative; cursor: pointer; background: none; border: none; color: var(--text); }
+.cart-count { position: absolute; top: -6px; right: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); color: white; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+
+/* Filter */
+.filters { padding: 24px 40px; display: flex; gap: 10px; flex-wrap: wrap; }
+.filter-pill { padding: 8px 18px; border-radius: 100px; border: 1px solid var(--border); background: transparent; font-size: 12px; font-weight: 500; cursor: pointer; transition: all .15s; color: var(--text2); }
+.filter-pill:hover { border-color: var(--text3); }
+.filter-pill.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* Product Grid */
+.products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 40px 60px; }
+.product { cursor: pointer; }
+.product-image { aspect-ratio: 3/4; border-radius: 12px; overflow: hidden; position: relative; margin-bottom: 14px; }
+.product-img-inner { width: 100%; height: 100%; transition: transform .4s ease; }
+.product:hover .product-img-inner { transform: scale(1.03); }
+.product-quick { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px; opacity: 0; transform: translateY(8px); transition: all .25s; }
+.product:hover .product-quick { opacity: 1; transform: translateY(0); }
+.quick-add-btn { width: 100%; padding: 12px; border-radius: 8px; background: var(--accent); color: white; font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: all .15s; }
+.quick-add-btn:hover { opacity: .9; }
+.product-info { display: flex; justify-content: space-between; align-items: start; }
+.product-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.product-category { font-size: 12px; color: var(--text3); }
+.product-price { font-size: 14px; font-weight: 600; }
+
+/* Cart Drawer */
+.cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 400px; max-width: 90vw; background: white; z-index: 201; transform: translateX(100%); transition: transform .3s ease; display: flex; flex-direction: column; }
+.cart-drawer.open { transform: translateX(0); }
+.cart-header { display: flex; align-items: center; justify-content: space-between; padding: 24px; border-bottom: 1px solid var(--border); }
+.cart-header h2 { font-size: 16px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.cart-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text); padding: 4px; }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+.cart-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.cart-item-img { width: 64px; height: 80px; border-radius: 6px; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.cart-item-price { font-size: 13px; color: var(--text2); }
+.cart-item-remove { background: none; border: none; font-size: 11px; color: var(--text3); cursor: pointer; text-decoration: underline; margin-top: 6px; }
+.cart-footer { padding: 24px; border-top: 1px solid var(--border); }
+.cart-total { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+.checkout-btn { width: 100%; padding: 14px; border-radius: 10px; background: var(--accent); color: white; font-size: 14px; font-weight: 600; border: none; cursor: pointer; letter-spacing: .5px; }
+.cart-empty { text-align: center; color: var(--text3); padding: 40px 0; font-size: 14px; }
+
+/* Promo */
+.promo { text-align: center; padding: 10px; background: var(--accent); color: white; font-size: 12px; letter-spacing: 1px; font-weight: 500; }
+
+@media (max-width: 1024px) { .products { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .products { grid-template-columns: repeat(2, 1fr); padding: 0 16px 40px; } .nav { padding: 16px; } .filters { padding: 16px; } .nav-left { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="promo">Complimentary shipping on orders over $200 — Code: MAISON24</div>
+
+<nav class="nav">
+  <div class="nav-left">
+    <a href="#">Shop</a>
+    <a href="#">New Arrivals</a>
+    <a href="#">Collections</a>
+  </div>
+  <div class="nav-logo">MAISON</div>
+  <div class="nav-right">
+    <a href="#">Search</a>
+    <a href="#">Account</a>
+    <button class="cart-btn" onclick="openCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="filters" id="filters"></div>
+<div class="products" id="products"></div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total">$0</span></div>
+    <button class="checkout-btn">Checkout</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  { id: 1, name: 'Merino Crew Knit', category: 'Knitwear', price: 185, color: '#C4B5A0' },
+  { id: 2, name: 'Tailored Wool Trouser', category: 'Bottoms', price: 245, color: '#2C2C2E' },
+  { id: 3, name: 'Oversized Linen Shirt', category: 'Tops', price: 165, color: '#E8E4DE' },
+  { id: 4, name: 'Cashmere Half-Zip', category: 'Knitwear', price: 320, color: '#8B7D6B' },
+  { id: 5, name: 'Relaxed Cotton Chino', category: 'Bottoms', price: 145, color: '#D4C9B8' },
+  { id: 6, name: 'Structured Blazer', category: 'Outerwear', price: 395, color: '#1A1A1E' },
+  { id: 7, name: 'Silk-Blend T-Shirt', category: 'Tops', price: 95, color: '#F5F1EC' },
+  { id: 8, name: 'Wool Overcoat', category: 'Outerwear', price: 485, color: '#3C3830' },
+];
+
+const categories = ['All', ...new Set(products.map(p => p.category))];
+let activeFilter = 'All';
+let cart = JSON.parse(localStorage.getItem('maison-cart') || '[]');
+
+function saveCart() { localStorage.setItem('maison-cart', JSON.stringify(cart)); }
+
+function renderFilters() {
+  const el = document.getElementById('filters');
+  el.innerHTML = categories.map(c =>
+    `<button class="filter-pill ${c === activeFilter ? 'active' : ''}" onclick="setFilter('${c}')">${c}</button>`
+  ).join('');
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  renderFilters();
+  renderProducts();
+}
+
+function renderProducts() {
+  const filtered = activeFilter === 'All' ? products : products.filter(p => p.category === activeFilter);
+  const el = document.getElementById('products');
+  el.innerHTML = filtered.map(p => `
+    <div class="product">
+      <div class="product-image">
+        <div class="product-img-inner" style="background:linear-gradient(145deg, ${p.color}, ${p.color}CC); width:100%; height:100%;"></div>
+        <div class="product-quick">
+          <button class="quick-add-btn" onclick="addToCart(${p.id})">Add to Cart — $${p.price}</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div><div class="product-name">${p.name}</div><div class="product-category">${p.category}</div></div>
+        <div class="product-price">$${p.price}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...product, qty: 1 });
+  saveCart();
+  renderCart();
+  openCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const el = document.getElementById('cart-items');
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total').textContent = `$${total}`;
+  if (cart.length === 0) {
+    el.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+    return;
+  }
+  el.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <div class="cart-item-img" style="background:linear-gradient(145deg, ${i.color}, ${i.color}CC)"></div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}${i.qty > 1 ? ` × ${i.qty}` : ''}</div>
+        <div class="cart-item-price">$${i.price * i.qty}</div>
+        <button class="cart-item-remove" onclick="removeFromCart(${i.id})">Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-drawer').classList.add('open');
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('cart-drawer').classList.remove('open');
+}
+
+renderFilters();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>

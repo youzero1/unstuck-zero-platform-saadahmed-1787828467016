@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Analytics</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #09090B; --surface: #111113; --surface2: #18181B; --border: #1C1C1E;
+  --border2: #27272A; --text: #FAFAFA; --text2: #A1A1AA; --text3: #71717A;
+  --accent: #3B82F6; --accent2: #2563EB; --green: #22C55E; --red: #EF4444;
+  --yellow: #EAB308; --purple: #A855F7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; }
+.sidebar { width: 240px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; transition: width .2s ease; flex-shrink: 0; }
+.sidebar.collapsed { width: 64px; }
+.sidebar-logo { padding: 20px; display: flex; align-items: center; gap: 12px; }
+.sidebar-logo svg { width: 28px; height: 28px; flex-shrink: 0; }
+.sidebar-logo span { font-weight: 700; font-size: 15px; letter-spacing: .5px; white-space: nowrap; overflow: hidden; }
+.sidebar.collapsed .sidebar-logo span, .sidebar.collapsed .nav-label, .sidebar.collapsed .nav-section-title { display: none; }
+.nav-section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text3); padding: 20px 20px 8px; }
+.nav-items { padding: 0 8px; display: flex; flex-direction: column; gap: 2px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: all .15s; color: var(--text3); position: relative; text-decoration: none; }
+.nav-item:hover { background: rgba(255,255,255,.04); color: var(--text2); }
+.nav-item.active { background: rgba(59,130,246,.08); color: var(--accent); }
+.nav-item.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 20px; background: var(--accent); border-radius: 0 3px 3px 0; }
+.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+.nav-label { font-size: 13px; font-weight: 500; white-space: nowrap; }
+.sidebar-bottom { margin-top: auto; padding: 16px; border-top: 1px solid var(--border); }
+.collapse-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 8px; border-radius: 8px; border: none; background: transparent; color: var(--text3); cursor: pointer; font-size: 12px; transition: all .15s; }
+.collapse-btn:hover { background: rgba(255,255,255,.04); }
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar { height: 56px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 24px; gap: 16px; flex-shrink: 0; }
+.breadcrumb { font-size: 13px; color: var(--text3); display: flex; align-items: center; gap: 8px; }
+.breadcrumb span { color: var(--text2); }
+.search-box { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text3); font-size: 13px; cursor: pointer; transition: border-color .15s; }
+.search-box:hover { border-color: var(--border2); }
+.search-box kbd { font-size: 11px; padding: 1px 5px; border-radius: 4px; background: var(--bg); border: 1px solid var(--border); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--purple)); position: relative; }
+.avatar::after { content: ''; position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: var(--green); border: 2px solid var(--bg); border-radius: 50%; }
+.content { flex: 1; overflow-y: auto; padding: 24px; display: flex; gap: 24px; }
+.content-main { flex: 1; min-width: 0; }
+.content-aside { width: 280px; flex-shrink: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; transition: all .15s; cursor: default; position: relative; overflow: hidden; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.3); border-color: var(--border2); }
+.stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--text3); margin-bottom: 8px; }
+.stat-value { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat-change { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 20px; margin-top: 8px; }
+.stat-change.up { background: rgba(34,197,94,.12); color: var(--green); }
+.stat-change.down { background: rgba(239,68,68,.12); color: var(--red); }
+.sparkline { position: absolute; bottom: 16px; right: 16px; }
+.chart-container { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.chart-title { font-size: 14px; font-weight: 600; }
+.chart-tabs { display: flex; gap: 4px; }
+.chart-tab { padding: 5px 12px; border-radius: 6px; font-size: 12px; border: none; background: transparent; color: var(--text3); cursor: pointer; transition: all .15s; }
+.chart-tab.active { background: var(--accent); color: white; }
+.chart-area { width: 100%; height: 200px; }
+.table-container { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.table-header-row { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr; padding: 12px 20px; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--text3); border-bottom: 1px solid var(--border); background: var(--surface2); position: sticky; top: 0; }
+.table-row { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr; padding: 14px 20px; font-size: 13px; border-bottom: 1px solid var(--border); transition: background .1s; align-items: center; }
+.table-row:hover { background: rgba(255,255,255,.02); }
+.table-row:last-child { border-bottom: none; }
+.customer-name { font-weight: 500; }
+.customer-email { color: var(--text3); }
+.status { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; }
+.status-dot.active { background: var(--green); }
+.status-dot.pending { background: var(--yellow); }
+.status-dot.inactive { background: var(--text3); }
+.amount { font-variant-numeric: tabular-nums; font-weight: 500; }
+.pagination { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text3); }
+.pagination button { padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text2); font-size: 12px; cursor: pointer; transition: all .15s; }
+.pagination button:hover { border-color: var(--border2); background: var(--surface2); }
+.activity-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+.activity-title { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+.activity-item { display: flex; gap: 12px; padding: 10px 0; position: relative; }
+.activity-item:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 42px; bottom: -2px; width: 1px; background: var(--border); }
+.activity-avatar { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; }
+.activity-text { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.activity-text strong { color: var(--text); font-weight: 500; }
+.activity-time { font-size: 11px; color: var(--text3); margin-top: 2px; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.stat-card { animation: fadeInUp .4s ease backwards; }
+.stat-card:nth-child(1) { animation-delay: 0ms; }
+.stat-card:nth-child(2) { animation-delay: 50ms; }
+.stat-card:nth-child(3) { animation-delay: 100ms; }
+.stat-card:nth-child(4) { animation-delay: 150ms; }
+@keyframes drawLine { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+.chart-line { stroke-dasharray: 1000; animation: drawLine .8s ease-out forwards; }
+@media (max-width: 1024px) { .content-aside { display: none; } .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .sidebar { display: none; } .stats { grid-template-columns: 1fr 1fr; } .table-header-row, .table-row { grid-template-columns: 2fr 1fr 1fr; } .table-header-row > :nth-child(2), .table-row > :nth-child(2), .table-header-row > :nth-child(5), .table-row > :nth-child(5) { display: none; } }
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#3B82F6"/><path d="M8 14l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Nexus</span>
+  </div>
+  <div class="nav-section-title">Main</div>
+  <div class="nav-items">
+    <a class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Overview</span></a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span class="nav-label">Analytics</span></a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-label">Customers</span></a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg><span class="nav-label">Products</span></a>
+  </div>
+  <div class="nav-section-title">Settings</div>
+  <div class="nav-items">
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span class="nav-label">Settings</span></a>
+  </div>
+  <div class="sidebar-bottom">
+    <button class="collapse-btn" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
+      <span class="nav-label">Collapse</span>
+    </button>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="breadcrumb">Dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg> <span>Overview</span></div>
+    <div class="search-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Search... <kbd>⌘K</kbd></div>
+    <div class="avatar"></div>
+  </div>
+
+  <div class="content">
+    <div class="content-main">
+      <div class="stats" id="stats"></div>
+      <div class="chart-container">
+        <div class="chart-header">
+          <span class="chart-title">Revenue Overview</span>
+          <div class="chart-tabs">
+            <button class="chart-tab active">12 months</button>
+            <button class="chart-tab">30 days</button>
+            <button class="chart-tab">7 days</button>
+          </div>
+        </div>
+        <svg class="chart-area" viewBox="0 0 800 200" preserveAspectRatio="none" id="chart"></svg>
+      </div>
+      <div class="table-container">
+        <div class="table-header-row"><span>Customer</span><span>Email</span><span>Amount</span><span>Status</span><span>Date</span></div>
+        <div id="table-body"></div>
+        <div class="pagination"><span>Showing 1-10 of 2,847 customers</span><div style="display:flex;gap:8px"><button>← Previous</button><button>Next →</button></div></div>
+      </div>
+    </div>
+    <div class="content-aside">
+      <div class="activity-panel">
+        <div class="activity-title">Recent Activity</div>
+        <div id="activity-feed"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const statsData = [
+  { label: 'Total Revenue', value: '$48,352', change: '+12.5%', up: true, sparkline: [30,45,35,60,50,70,65,80,75,90,85,95] },
+  { label: 'Active Users', value: '2,847', change: '+8.2%', up: true, sparkline: [40,35,50,45,55,60,50,65,70,60,75,80] },
+  { label: 'Conversion', value: '3.24%', change: '-0.4%', up: false, sparkline: [60,55,50,58,45,50,42,48,40,45,38,35] },
+  { label: 'Avg. Order', value: '$284', change: '+5.1%', up: true, sparkline: [35,40,38,45,50,48,55,52,60,58,65,62] }
+];
+const statsEl = document.getElementById('stats');
+statsData.forEach(s => {
+  const pts = s.sparkline.map((v,i) => `${i*(40/11)},${20-v/100*18}`).join(' ');
+  statsEl.innerHTML += `<div class="stat-card"><div class="stat-label">${s.label}</div><div class="stat-value">${s.value}</div><div class="stat-change ${s.up?'up':'down'}">${s.up?'↑':'↓'} ${s.change}</div><svg class="sparkline" width="40" height="20" viewBox="0 0 40 20"><polyline points="${pts}" fill="none" stroke="${s.up?'#22C55E':'#EF4444'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+});
+
+// Chart
+const chartData = [20,35,28,45,40,55,50,65,58,72,68,85];
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const chartEl = document.getElementById('chart');
+const maxV = Math.max(...chartData);
+const points = chartData.map((v,i) => `${i*(800/11)},${200-v/maxV*180}`).join(' ');
+const areaPoints = `0,200 ${points} 800,200`;
+chartEl.innerHTML = `
+  ${[0,50,100,150,200].map(y => `<line x1="0" y1="${y}" x2="800" y2="${y}" stroke="#1C1C1E" stroke-width="0.5"/>`).join('')}
+  <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3B82F6" stop-opacity="0.3"/><stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs>
+  <polygon points="${areaPoints}" fill="url(#ag)"/>
+  <polyline points="${points}" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chart-line"/>
+  ${chartData.map((v,i) => `<circle cx="${i*(800/11)}" cy="${200-v/maxV*180}" r="3" fill="#3B82F6" opacity="0"/>`).join('')}
+`;
+
+// Table
+const customers = [
+  { name: 'Olivia Martin', email: 'olivia@acmecorp.com', amount: '$1,249.00', status: 'active', date: 'Feb 20, 2026' },
+  { name: 'Jackson Lee', email: 'jackson@globex.com', amount: '$849.00', status: 'active', date: 'Feb 19, 2026' },
+  { name: 'Isabella Nguyen', email: 'isabella@initech.com', amount: '$2,499.00', status: 'pending', date: 'Feb 18, 2026' },
+  { name: 'William Kim', email: 'will@umbrella.co', amount: '$499.00', status: 'active', date: 'Feb 17, 2026' },
+  { name: 'Sofia Davis', email: 'sofia@stark.io', amount: '$1,899.00', status: 'active', date: 'Feb 16, 2026' },
+  { name: 'Lucas Johnson', email: 'lucas@wayne.dev', amount: '$349.00', status: 'inactive', date: 'Feb 15, 2026' },
+  { name: 'Mia Brown', email: 'mia@oscorp.net', amount: '$1,649.00', status: 'active', date: 'Feb 14, 2026' },
+  { name: 'Ethan Wilson', email: 'ethan@weyland.co', amount: '$799.00', status: 'pending', date: 'Feb 13, 2026' },
+];
+const tableBody = document.getElementById('table-body');
+customers.forEach(c => {
+  tableBody.innerHTML += `<div class="table-row"><span class="customer-name">${c.name}</span><span class="customer-email">${c.email}</span><span class="amount">${c.amount}</span><span class="status"><span class="status-dot ${c.status}"></span>${c.status.charAt(0).toUpperCase()+c.status.slice(1)}</span><span style="color:var(--text3)">${c.date}</span></div>`;
+});
+
+// Activity
+const activities = [
+  { color: '#3B82F6', text: '<strong>Olivia Martin</strong> upgraded to Pro plan', time: '2 min ago' },
+  { color: '#22C55E', text: '<strong>Jackson Lee</strong> completed purchase — $849', time: '8 min ago' },
+  { color: '#A855F7', text: '<strong>New signup:</strong> isabella@initech.com', time: '14 min ago' },
+  { color: '#EF4444', text: '<strong>Refund processed</strong> for William Kim — $499', time: '28 min ago' },
+  { color: '#22C55E', text: '<strong>Sofia Davis</strong> completed purchase — $1,899', time: '42 min ago' },
+  { color: '#3B82F6', text: '<strong>Lucas Johnson</strong> reactivated account', time: '1 hr ago' },
+  { color: '#A855F7', text: '<strong>New signup:</strong> mia@oscorp.net', time: '1.5 hr ago' },
+  { color: '#EAB308', text: '<strong>Ethan Wilson</strong> requested support', time: '2 hr ago' },
+];
+const activityFeed = document.getElementById('activity-feed');
+activities.forEach(a => {
+  activityFeed.innerHTML += `<div class="activity-item"><div class="activity-avatar" style="background:linear-gradient(135deg,${a.color},${a.color}88)"></div><div><div class="activity-text">${a.text}</div><div class="activity-time">${a.time}</div></div></div>`;
+});
+
+// Tab switching
+document.querySelectorAll('.chart-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

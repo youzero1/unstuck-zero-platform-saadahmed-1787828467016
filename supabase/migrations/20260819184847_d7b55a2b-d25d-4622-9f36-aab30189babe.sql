@@ -1,0 +1,1 @@
+UPDATE public.profiles SET role = 'admin', email = 'worldzmine@gmail.com' WHERE id = '4641177b-0b94-46c3-97d6-ddd08f5461ef';

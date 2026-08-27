@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUMMON API Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .error {
+            background: #fff3cd;
+            border: 1px solid #ffecb5;
+            color: #856404;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #d1edff;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 SUMMON API Debug Test</h1>
+    <p>This page replicates the exact browser requests to debug the 401 error.</p>
+
+    <div class="test-section">
+        <h2>Configuration</h2>
+        <p>Supabase URL: <code id="supabaseUrl">https://gvfmzkqauusmunclnxur.supabase.co</code></p>
+        <p>Anon Key: <code id="anonKey">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2Zm16a3FhdXVzbXVuY2xueHVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE1NTU1MTYsImV4cCI6MjA4NzEzMTUxNn0.6BbBFEmfyGUoyMUc2Pq1e_OMhjMQWsuvxdK0fx3jCbk</code></p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 1: Debug API Test Function</h2>
+        <p>Test the debug function to check environment variables and API access.</p>
+        <button onclick="testDebugFunction()">Run Debug Test</button>
+        <div id="debugResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Direct Function Call (No Auth)</h2>
+        <p>Test the generate-code-architect function without user authentication.</p>
+        <button onclick="testDirectCall()">Test Direct Call</button>
+        <div id="directResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: With Anon Key Auth</h2>
+        <p>Test with anon key authentication (simulating unauthenticated user).</p>
+        <button onclick="testAnonAuth()">Test Anon Auth</button>
+        <div id="anonResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: Curl Command Equivalent</h2>
+        <p>This is the curl command that works:</p>
+        <pre id="curlCommand">curl -X POST "https://gvfmzkqauusmunclnxur.supabase.co/functions/v1/generate-code-architect" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer [ANON_KEY]" \
+  -H "apikey: [ANON_KEY]" \
+  -d '{"prompt":"Create a simple Hello World page","maxTokens":1000}'</pre>
+        <button onclick="copyToClipboard(document.getElementById('curlCommand').textContent)">Copy Curl Command</button>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://gvfmzkqauusmunclnxur.supabase.co';
+        const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2Zm16a3FhdXVzbXVuY2xueHVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE1NTU1MTYsImV4cCI6MjA4NzEzMTUxNn0.6BbBFEmfyGUoyMUc2Pq1e_OMhjMQWsuvxdK0fx3jCbk';
+
+        async function testDebugFunction() {
+            const resultDiv = document.getElementById('debugResult');
+            resultDiv.innerHTML = '<p>Testing debug function...</p>';
+
+            try {
+                const response = await fetch(`${SUPABASE_URL}/functions/v1/debug-api-test`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${ANON_KEY}`,
+                        'apikey': ANON_KEY,
+                    }
+                });
+
+                const data = await response.json();
+                
+                let html = `<div class="${response.ok ? 'success' : 'error'}">
+                    <strong>Status:</strong> ${response.status} ${response.statusText}
+                </div>`;
+                
+                html += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                resultDiv.innerHTML = html;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">
+                    <strong>Error:</strong> ${error.message}
+                </div>`;
+            }
+        }
+
+        async function testDirectCall() {
+            const resultDiv = document.getElementById('directResult');
+            resultDiv.innerHTML = '<p>Testing direct function call...</p>';
+
+            try {
+                const response = await fetch(`${SUPABASE_URL}/functions/v1/generate-code-architect`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${ANON_KEY}`,
+                        'apikey': ANON_KEY,
+                    },
+                    body: JSON.stringify({
+                        prompt: 'Create a simple Hello World page',
+                        maxTokens: 1000
+                    })
+                });
+
+                const isStream = response.headers.get('content-type')?.includes('text/event-stream');
+                let data;
+                
+                if (isStream) {
+                    const reader = response.body.getReader();
+                    const decoder = new TextDecoder();
+                    let fullResponse = '';
+                    
+                    while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        fullResponse += decoder.decode(value, { stream: true });
+                    }
+                    
+                    data = { streamResponse: fullResponse };
+                } else {
+                    data = await response.json();
+                }
+                
+                let html = `<div class="${response.ok ? 'success' : 'error'}">
+                    <strong>Status:</strong> ${response.status} ${response.statusText}<br>
+                    <strong>Content-Type:</strong> ${response.headers.get('content-type')}
+                </div>`;
+                
+                html += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                resultDiv.innerHTML = html;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">
+                    <strong>Error:</strong> ${error.message}
+                </div>`;
+            }
+        }
+
+        async function testAnonAuth() {
+            const resultDiv = document.getElementById('anonResult');
+            resultDiv.innerHTML = '<p>Testing with anon authentication...</p>';
+
+            try {
+                // First, let's check what headers we're actually sending
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${ANON_KEY}`,
+                    'apikey': ANON_KEY,
+                };
+
+                console.log('Request headers:', headers);
+
+                const response = await fetch(`${SUPABASE_URL}/functions/v1/generate-code-architect`, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({
+                        prompt: 'build it',
+                        history: [
+                            { role: 'user', content: 'Create a simple todo app' },
+                            { role: 'assistant', content: 'I\'ll create a simple todo app. Let\'s build it!' }
+                        ]
+                    })
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', [...response.headers.entries()]);
+
+                const isStream = response.headers.get('content-type')?.includes('text/event-stream');
+                let data;
+                
+                if (isStream) {
+                    data = { message: 'Stream response detected - check browser network tab for details' };
+                } else {
+                    data = await response.json();
+                }
+                
+                let html = `<div class="${response.ok ? 'success' : 'error'}">
+                    <strong>Status:</strong> ${response.status} ${response.statusText}<br>
+                    <strong>Content-Type:</strong> ${response.headers.get('content-type')}<br>
+                    <strong>Response Headers:</strong> ${JSON.stringify([...response.headers.entries()])}
+                </div>`;
+                
+                html += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                resultDiv.innerHTML = html;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">
+                    <strong>Error:</strong> ${error.message}<br>
+                    <strong>Stack:</strong> ${error.stack}
+                </div>`;
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text.replace('[ANON_KEY]', ANON_KEY)).then(() => {
+                alert('Curl command copied to clipboard!');
+            });
+        }
+
+        // Auto-run debug test on page load
+        window.addEventListener('load', () => {
+            console.log('SUMMON Debug Test loaded');
+            console.log('Supabase URL:', SUPABASE_URL);
+            console.log('Anon Key:', ANON_KEY.substring(0, 20) + '...');
+        });
+    </script>
+</body>
+</html>

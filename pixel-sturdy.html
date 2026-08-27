@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL Sturdy Variations — Centered Antenna</title>
+<style>
+* { margin: 0; box-sizing: border-box; }
+body { background: #0A0A0A; color: #fff; font-family: 'Inter', system-ui, sans-serif; padding: 40px; }
+h1 { font-family: 'Pixelify Sans', monospace; font-size: 28px; text-align: center; color: #F97316; margin-bottom: 8px; }
+.subtitle { text-align: center; color: #888; margin-bottom: 40px; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 1400px; margin: 0 auto; }
+.card { background: #1A1A1A; border: 2px solid #333; border-radius: 16px; padding: 20px 12px; text-align: center; }
+.card:hover { border-color: #F97316; }
+.card h2 { font-family: 'Pixelify Sans', monospace; color: #F97316; margin: 10px 0 4px; font-size: 15px; }
+.card p { color: #888; font-size: 11px; line-height: 1.4; }
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-top: 4px; background: #F97316; color: #000; }
+.sizes { display: flex; justify-content: center; gap: 14px; align-items: flex-end; margin-top: 10px; }
+.sizes .label { font-size: 9px; color: #555; text-align: center; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<h1>V2 Sturdy — Centered Antenna Variations</h1>
+<p class="subtitle">All based on the Sturdy body you liked. Antenna centered, different tweaks on each.</p>
+
+<div class="grid" id="options"></div>
+
+<script>
+const ORANGE = '#F97316';
+const DARK_ORANGE = '#EA580C';
+const LIGHT_ORANGE = '#FB923C';
+const BLACK = '#111111';
+const WHITE_GLOW = '#FED7AA';
+const colorMap = { 1: ORANGE, 2: BLACK, 3: LIGHT_ORANGE, 4: DARK_ORANGE, 5: WHITE_GLOW };
+
+// All 12-wide, centered antenna (cols 5-6 center)
+const designs = [
+  {
+    name: "S1: Clean Center",
+    desc: "Sturdy base, antenna dead center. Clean and balanced.",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,3,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,4,4,4,4,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,3,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S2: Tall Antenna",
+    desc: "Taller antenna with ball tip. More presence, very robot.",
+    w: 12, h: 18,
+    grid: [
+      [0,0,0,0,0,3,3,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,4,4,4,4,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,3,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S3: Bigger Eyes",
+    desc: "Larger 3-pixel eyes for more expression. Centered antenna.",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,3,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,2,2,2,2,1,0,0],
+      [0,0,1,2,5,2,2,5,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,4,4,4,4,1,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,3,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S4: Smile",
+    desc: "Happy mouth instead of flat line. Friendlier vibe.",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,3,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,4,1,1,1,1,4,1,0,0],
+      [0,0,1,1,4,4,4,4,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,3,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S5: Ear Bumps",
+    desc: "Small ear protrusions on the head. More character, less generic.",
+    w: 14, h: 16,
+    grid: [
+      [0,0,0,0,0,0,3,3,0,0,0,0,0,0],
+      [0,0,0,0,0,0,1,1,0,0,0,0,0,0],
+      [0,0,0,0,1,1,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,2,2,1,1,2,2,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,1,4,4,4,4,1,1,0,0,0],
+      [0,0,0,0,1,1,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,1,3,3,3,3,1,1,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,0,1,1,0,0,1,1,0,0,0,0],
+      [0,0,0,0,1,1,0,0,1,1,0,0,0,0],
+      [0,0,0,1,1,1,0,0,1,1,1,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S6: Chest Bolt",
+    desc: "Lightning bolt detail on chest instead of stripe. On brand with SUMMON ⚡.",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,3,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,4,4,4,4,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,1,3,3,1,1,1,0,0],
+      [0,0,1,1,3,3,1,1,1,1,0,0],
+      [0,0,1,1,1,3,3,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S7: Visor Eyes",
+    desc: "Single visor band instead of two dots. Sleek, Daft Punk energy.",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,3,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,2,2,2,2,2,2,2,2,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,4,4,4,4,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,3,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S8: Dot Antenna",
+    desc: "Single pixel antenna tip, no ball. Minimal and sharp.",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,0,0,0,0,0,0],
+      [0,0,0,0,0,1,0,0,0,0,0,0],
+      [0,0,0,0,1,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,4,4,4,4,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,3,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S9: Arms Out",
+    desc: "Same sturdy bot but with visible arm stubs. More humanoid.",
+    w: 14, h: 16,
+    grid: [
+      [0,0,0,0,0,0,3,3,0,0,0,0,0,0],
+      [0,0,0,0,0,0,1,1,0,0,0,0,0,0],
+      [0,0,0,0,1,1,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,2,2,1,1,2,2,1,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,1,4,4,4,4,1,1,0,0,0],
+      [0,0,0,0,1,1,1,1,1,1,0,0,0,0],
+      [0,1,1,1,1,1,1,1,1,1,1,1,1,0],
+      [0,1,0,1,1,3,3,3,3,1,1,0,1,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,0,1,1,0,0,1,1,0,0,0,0],
+      [0,0,0,0,1,1,0,0,1,1,0,0,0,0],
+      [0,0,0,1,1,1,0,0,1,1,1,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "S10: Glow Eyes",
+    desc: "Light-colored eye highlights. Gives the face more life and depth.",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,3,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,5,1,1,2,5,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,4,4,4,4,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,3,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+];
+
+function renderDesign(design, scale) {
+  const canvas = document.createElement('canvas');
+  canvas.width = design.w * scale;
+  canvas.height = design.h * scale;
+  canvas.style.imageRendering = 'pixelated';
+  const ctx = canvas.getContext('2d');
+  for (let y = 0; y < design.h; y++) {
+    for (let x = 0; x < design.w; x++) {
+      const v = design.grid[y][x];
+      if (v > 0) {
+        ctx.fillStyle = colorMap[v] || ORANGE;
+        ctx.fillRect(x * scale, y * scale, scale, scale);
+      }
+    }
+  }
+  return canvas;
+}
+
+const container = document.getElementById('options');
+designs.forEach(d => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.appendChild(renderDesign(d, 5));
+  const h2 = document.createElement('h2'); h2.textContent = d.name; card.appendChild(h2);
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = d.tag || ''; card.appendChild(tag);
+  const p = document.createElement('p'); p.style.marginTop = '6px'; p.textContent = d.desc; card.appendChild(p);
+  const sizes = document.createElement('div'); sizes.className = 'sizes'; sizes.style.marginTop = '10px';
+  [2, 3, 4].forEach(s => {
+    const wrap = document.createElement('div');
+    wrap.appendChild(renderDesign(d, s));
+    const label = document.createElement('div'); label.className = 'label'; label.textContent = s === 2 ? 'SM' : s === 3 ? 'MD' : 'LG';
+    wrap.appendChild(label); sizes.appendChild(wrap);
+  });
+  card.appendChild(sizes);
+  container.appendChild(card);
+});
+</script>
+</body>
+</html>

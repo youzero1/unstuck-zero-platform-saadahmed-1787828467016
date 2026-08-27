@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.guard_access_status() FROM PUBLIC;

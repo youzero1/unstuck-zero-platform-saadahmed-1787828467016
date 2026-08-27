@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Rivera — Design & Development</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0A0A0A; --text: #FAFAFA; --text2: #888888; --text3: #555555;
+  --accent: #E5E5E5; --border: #1A1A1A;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+.fade-in { opacity: 0; transform: translateY(30px); transition: all .7s cubic-bezier(.4,0,.2,1); }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Nav */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 48px; position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+.nav-name { font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { text-decoration: none; color: var(--text2); font-size: 13px; font-weight: 500; transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+.status { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text2); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+/* Hero */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 48px; }
+.hero-label { font-size: 13px; text-transform: uppercase; letter-spacing: 4px; color: var(--text3); margin-bottom: 24px; }
+.hero h1 { font-size: clamp(48px, 10vw, 120px); font-weight: 800; letter-spacing: -4px; line-height: .95; margin-bottom: 32px; }
+.hero h1 .outline { -webkit-text-stroke: 1.5px var(--text); -webkit-text-fill-color: transparent; }
+.hero-sub { font-size: 18px; color: var(--text2); max-width: 480px; line-height: 1.7; margin-bottom: 40px; }
+.hero-cta { display: inline-flex; align-items: center; gap: 12px; padding: 16px 32px; border-radius: 100px; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 600; text-decoration: none; transition: all .2s; }
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,255,255,.1); }
+.hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--text3), transparent); animation: scrollDown 1.5s infinite; }
+@keyframes scrollDown { 0% { opacity: 0; transform: scaleY(0); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; } }
+
+/* Projects */
+.projects { padding: 80px 48px; }
+.projects-header { display: flex; justify-content: space-between; align-items: end; margin-bottom: 48px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+.projects-header h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 3px; color: var(--text2); }
+.projects-header span { font-size: 48px; font-weight: 800; letter-spacing: -2px; }
+.project { margin-bottom: 48px; border-radius: 20px; overflow: hidden; position: relative; }
+.project-image { width: 100%; aspect-ratio: 16/7; position: relative; overflow: hidden; }
+.project-bg { width: 100%; height: 100%; transition: transform .5s ease; }
+.project:hover .project-bg { transform: scale(1.02); }
+.project-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px; background: linear-gradient(to top, rgba(0,0,0,.8), transparent); }
+.project-num { font-size: 12px; color: var(--text3); letter-spacing: 3px; margin-bottom: 8px; text-transform: uppercase; }
+.project-name { font-size: clamp(24px, 4vw, 40px); font-weight: 700; letter-spacing: -1px; margin-bottom: 8px; }
+.project-desc { font-size: 14px; color: var(--text2); max-width: 500px; }
+.project-tags { display: flex; gap: 8px; margin-top: 16px; }
+.project-tag { padding: 5px 14px; border-radius: 100px; border: 1px solid rgba(255,255,255,.15); font-size: 11px; color: var(--text2); }
+
+/* About */
+.about { padding: 120px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-label { font-size: 13px; text-transform: uppercase; letter-spacing: 4px; color: var(--text3); margin-bottom: 20px; }
+.about h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -2px; line-height: 1.1; margin-bottom: 24px; }
+.about p { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 16px; }
+.about-photo { aspect-ratio: 3/4; border-radius: 16px; background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+.stats-row { display: flex; gap: 40px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+.stat h3 { font-size: 36px; font-weight: 800; letter-spacing: -1px; }
+.stat p { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+/* Contact */
+.contact { padding: 120px 48px; text-align: center; }
+.contact-label { font-size: 13px; text-transform: uppercase; letter-spacing: 4px; color: var(--text3); margin-bottom: 20px; }
+.contact h2 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -2px; margin-bottom: 16px; }
+.contact p { font-size: 16px; color: var(--text2); margin-bottom: 40px; }
+.contact-email { font-size: clamp(20px, 3vw, 32px); font-weight: 700; color: var(--text); text-decoration: none; border-bottom: 2px solid var(--text3); padding-bottom: 4px; transition: all .2s; }
+.contact-email:hover { border-color: var(--text); }
+.contact-social { display: flex; justify-content: center; gap: 24px; margin-top: 40px; }
+.contact-social a { color: var(--text3); text-decoration: none; font-size: 13px; font-weight: 500; transition: color .15s; }
+.contact-social a:hover { color: var(--text); }
+
+/* Footer */
+.footer { padding: 24px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); }
+
+@media (max-width: 768px) {
+  .nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .hero, .projects, .about, .contact { padding-left: 20px; padding-right: 20px; }
+  .about { grid-template-columns: 1fr; gap: 40px; }
+  .stats-row { gap: 24px; }
+  .footer { padding: 20px; flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-name">Alex Rivera</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="status"><div class="status-dot"></div> Available for work</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">Design & Development</div>
+  <h1>I craft<br><span class="outline">digital</span><br>experiences</h1>
+  <p class="hero-sub">Award-winning designer and developer creating thoughtful, high-performance digital products for ambitious brands.</p>
+  <a href="#work" class="hero-cta">View Selected Work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<section class="projects" id="work">
+  <div class="projects-header fade-in">
+    <h2>Selected Work</h2>
+    <span>04</span>
+  </div>
+
+  <div class="project fade-in">
+    <div class="project-image">
+      <div class="project-bg" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+      <div class="project-overlay">
+        <div class="project-num">01 / 04</div>
+        <div class="project-name">Luminary Finance</div>
+        <div class="project-desc">Complete brand identity and web platform for a next-generation fintech startup.</div>
+        <div class="project-tags"><span class="project-tag">Branding</span><span class="project-tag">Web Design</span><span class="project-tag">Development</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project fade-in">
+    <div class="project-image">
+      <div class="project-bg" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></div>
+      <div class="project-overlay">
+        <div class="project-num">02 / 04</div>
+        <div class="project-name">Aether Studio</div>
+        <div class="project-desc">Immersive 3D portfolio experience for an award-winning architecture firm.</div>
+        <div class="project-tags"><span class="project-tag">3D</span><span class="project-tag">WebGL</span><span class="project-tag">Motion</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project fade-in">
+    <div class="project-image">
+      <div class="project-bg" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></div>
+      <div class="project-overlay">
+        <div class="project-num">03 / 04</div>
+        <div class="project-name">Meridian Health</div>
+        <div class="project-desc">Patient-centered telehealth platform serving over 200,000 monthly active users.</div>
+        <div class="project-tags"><span class="project-tag">Product Design</span><span class="project-tag">React</span><span class="project-tag">UX Research</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project fade-in">
+    <div class="project-image">
+      <div class="project-bg" style="background: linear-gradient(135deg, #a8edea, #fed6e3);"></div>
+      <div class="project-overlay">
+        <div class="project-num">04 / 04</div>
+        <div class="project-name">Solstice Apparel</div>
+        <div class="project-desc">Luxury e-commerce redesign that increased conversion by 340% in 3 months.</div>
+        <div class="project-tags"><span class="project-tag">E-Commerce</span><span class="project-tag">Shopify</span><span class="project-tag">Branding</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about fade-in" id="about">
+  <div>
+    <div class="about-label">About</div>
+    <h2>Designing at the intersection of form & function</h2>
+    <p>With over 8 years of experience in design and development, I specialize in creating digital products that are both beautiful and performant. I believe great design is invisible — it just works.</p>
+    <p>Previously at Stripe, Vercel, and Linear. Now working independently with select clients who share a passion for craft and attention to detail.</p>
+    <div class="stats-row">
+      <div class="stat"><h3>50+</h3><p>Projects</p></div>
+      <div class="stat"><h3>8</h3><p>Years</p></div>
+      <div class="stat"><h3>12</h3><p>Awards</p></div>
+    </div>
+  </div>
+  <div class="about-photo"></div>
+</section>
+
+<section class="contact fade-in" id="contact">
+  <div class="contact-label">Get in Touch</div>
+  <h2>Let's build<br>something great</h2>
+  <p>Have a project in mind? I'd love to hear about it.</p>
+  <a href="mailto:hello@alexrivera.design" class="contact-email">hello@alexrivera.design</a>
+  <div class="contact-social">
+    <a href="#">Twitter</a>
+    <a href="#">Dribbble</a>
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© 2026 Alex Rivera</span>
+  <span>Made with precision</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

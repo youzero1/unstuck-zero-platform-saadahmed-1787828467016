@@ -1,0 +1,2 @@
+ALTER TABLE public.partner_members DROP CONSTRAINT partner_members_status_check;
+ALTER TABLE public.partner_members ADD CONSTRAINT partner_members_status_check CHECK (status = ANY (ARRAY['invited'::text,'active'::text,'suspended'::text,'removed'::text]));

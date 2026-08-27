@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cortex AI — Intelligence at Scale</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #000000; --surface: #0A0A0F; --surface2: #111118; --border: #1A1A25;
+  --text: #F5F5F7; --text2: #8888A0; --text3: #55556A;
+  --blue: #3B82F6; --purple: #8B5CF6; --cyan: #06B6D4;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(circle, var(--border) 1px, transparent 1px); background-size: 32px 32px; opacity: .3; pointer-events: none; z-index: 0; }
+.gradient-text { background: linear-gradient(135deg, var(--blue), var(--purple), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.fade-in { opacity: 0; transform: translateY(24px); transition: all .6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+section { position: relative; z-index: 1; }
+
+/* Nav */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0; background: rgba(0,0,0,.6); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,.05); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 18px; font-weight: 800; letter-spacing: -.5px; display: flex; align-items: center; gap: 10px; }
+.nav-logo .icon { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--blue), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { text-decoration: none; color: var(--text2); font-size: 13px; font-weight: 500; transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { padding: 8px 20px; border-radius: 8px; background: linear-gradient(135deg, var(--blue), var(--purple)); color: white; font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: all .15s; text-decoration: none; }
+.nav-cta:hover { opacity: .9; transform: translateY(-1px); }
+
+/* Hero */
+.hero { text-align: center; padding: 160px 24px 100px; max-width: 900px; margin: 0 auto; position: relative; }
+.hero::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(59,130,246,.08) 0%, transparent 70%); pointer-events: none; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 100px; border: 1px solid var(--border); font-size: 12px; color: var(--text2); margin-bottom: 28px; background: var(--surface); }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: pulse2 2s infinite; }
+@keyframes pulse2 { 0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,.4); } 50% { box-shadow: 0 0 0 6px rgba(59,130,246,0); } }
+.hero h1 { font-size: clamp(40px, 7vw, 72px); font-weight: 800; letter-spacing: -3px; line-height: 1.05; margin-bottom: 20px; }
+.hero p { font-size: 17px; color: var(--text2); max-width: 520px; margin: 0 auto 36px; line-height: 1.6; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; }
+.btn-grad { padding: 14px 32px; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--purple)); color: white; font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: all .15s; text-decoration: none; }
+.btn-grad:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(59,130,246,.25); }
+.btn-ghost { padding: 14px 32px; border-radius: 12px; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; border: 1px solid var(--border); cursor: pointer; transition: all .15s; text-decoration: none; }
+.btn-ghost:hover { border-color: var(--text3); }
+
+/* Code Block */
+.code-section { max-width: 700px; margin: 0 auto 100px; padding: 0 24px; }
+.code-block { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.code-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.code-dots { display: flex; gap: 6px; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.code-lang { font-size: 11px; color: var(--text3); }
+.code-body { padding: 20px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; line-height: 1.8; overflow-x: auto; }
+.code-body .kw { color: var(--purple); }
+.code-body .fn { color: var(--blue); }
+.code-body .str { color: var(--cyan); }
+.code-body .cm { color: var(--text3); }
+.code-body .num { color: #F59E0B; }
+
+/* Metrics */
+.metrics { display: flex; justify-content: center; gap: 60px; padding: 60px 24px; max-width: 900px; margin: 0 auto; }
+.metric { text-align: center; }
+.metric-value { font-size: 48px; font-weight: 800; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+.metric-label { font-size: 13px; color: var(--text3); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Bento */
+.bento { max-width: 1200px; margin: 0 auto; padding: 100px 24px; }
+.bento-label { text-align: center; font-size: 13px; text-transform: uppercase; letter-spacing: 3px; color: var(--text3); margin-bottom: 12px; }
+.bento-title { text-align: center; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; margin-bottom: 48px; }
+.bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 240px 240px; gap: 16px; }
+.bento-card { border-radius: 16px; border: 1px solid var(--border); background: var(--surface); padding: 28px; overflow: hidden; position: relative; transition: all .2s; }
+.bento-card:hover { border-color: rgba(59,130,246,.3); }
+.bento-card.wide { grid-column: span 2; }
+.bento-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.bento-card p { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.bento-viz { position: absolute; bottom: 0; right: 0; width: 50%; height: 50%; }
+.bento-bars { position: absolute; bottom: 20px; right: 20px; display: flex; align-items: end; gap: 4px; height: 80px; }
+.bento-bar { width: 8px; border-radius: 4px; background: linear-gradient(to top, var(--blue), var(--purple)); animation: barGrow .8s ease backwards; }
+@keyframes barGrow { from { height: 0; } }
+.bento-rings { position: absolute; bottom: 20px; right: 20px; width: 80px; height: 80px; }
+.bento-ring { position: absolute; border-radius: 50%; border: 3px solid transparent; }
+
+/* Demo */
+.demo { max-width: 1200px; margin: 0 auto; padding: 100px 24px; text-align: center; }
+.demo-label { font-size: 13px; text-transform: uppercase; letter-spacing: 3px; color: var(--text3); margin-bottom: 12px; }
+.demo-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; margin-bottom: 24px; }
+.demo-desc { font-size: 16px; color: var(--text2); max-width: 500px; margin: 0 auto 40px; line-height: 1.6; }
+.demo-box { max-width: 700px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: left; }
+.demo-input { width: 100%; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; outline: none; transition: border-color .15s; margin-bottom: 16px; }
+.demo-input:focus { border-color: var(--blue); }
+.demo-output { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; font-size: 13px; color: var(--text2); line-height: 1.7; min-height: 120px; }
+.demo-output .typing { display: inline-block; width: 2px; height: 14px; background: var(--blue); animation: blink 1s infinite; vertical-align: middle; margin-left: 2px; }
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+/* Pricing */
+.pricing { max-width: 1000px; margin: 0 auto; padding: 100px 24px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+.price-card.featured { border-color: var(--blue); background: linear-gradient(180deg, rgba(59,130,246,.05) 0%, var(--surface) 100%); position: relative; }
+.price-card.featured::before { content: 'Recommended'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--blue), var(--purple)); color: white; font-size: 11px; font-weight: 600; padding: 4px 14px; border-radius: 100px; }
+.price-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.price-desc { font-size: 12px; color: var(--text3); margin-bottom: 20px; }
+.price-amount { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-bottom: 24px; }
+.price-amount span { font-size: 14px; font-weight: 400; color: var(--text3); }
+.price-features { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
+.price-features li { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 8px; }
+.price-features li::before { content: '✓'; color: var(--blue); font-weight: 700; }
+.price-btn { width: 100%; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all .15s; }
+.price-btn.primary { background: linear-gradient(135deg, var(--blue), var(--purple)); color: white; }
+.price-btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* Footer */
+.footer { border-top: 1px solid var(--border); padding: 40px 24px; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); }
+.footer a { color: var(--text2); text-decoration: none; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .metrics { flex-direction: column; gap: 24px; }
+  .bento-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .bento-card.wide { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo"><div class="icon">◆</div> Cortex</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#">Docs</a>
+    </div>
+    <a href="#" class="nav-cta">Get API Key</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Now in General Availability</div>
+  <h1>The AI platform for <span class="gradient-text">the next generation</span></h1>
+  <p>Build intelligent applications with our state-of-the-art language models. Industry-leading accuracy, blazing fast inference, simple API.</p>
+  <div class="hero-btns">
+    <a href="#" class="btn-grad">Start Free →</a>
+    <a href="#" class="btn-ghost">Read Docs</a>
+  </div>
+</section>
+
+<section class="code-section fade-in">
+  <div class="code-block">
+    <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">python</span></div>
+    <div class="code-body">
+<span class="kw">import</span> cortex<br><br>
+<span class="cm"># Initialize the client</span><br>
+client = cortex.<span class="fn">Client</span>(<span class="str">"your-api-key"</span>)<br><br>
+<span class="cm"># Generate a response</span><br>
+response = client.<span class="fn">generate</span>(<br>
+&nbsp;&nbsp;model=<span class="str">"cortex-4-turbo"</span>,<br>
+&nbsp;&nbsp;prompt=<span class="str">"Explain quantum computing"</span>,<br>
+&nbsp;&nbsp;max_tokens=<span class="num">500</span>,<br>
+&nbsp;&nbsp;temperature=<span class="num">0.7</span><br>
+)<br><br>
+<span class="fn">print</span>(response.text)
+    </div>
+  </div>
+</section>
+
+<section class="metrics fade-in">
+  <div class="metric"><div class="metric-value" data-target="99.9">0</div><div class="metric-label">Uptime %</div></div>
+  <div class="metric"><div class="metric-value" data-target="47">0</div><div class="metric-label">ms Latency</div></div>
+  <div class="metric"><div class="metric-value" data-target="10">0</div><div class="metric-label">B+ Tokens/Day</div></div>
+  <div class="metric"><div class="metric-value" data-target="50">0</div><div class="metric-label">K+ Developers</div></div>
+</section>
+
+<section class="bento" id="features">
+  <div class="bento-label fade-in">Capabilities</div>
+  <div class="bento-title fade-in">Built for <span class="gradient-text">production</span></div>
+  <div class="bento-grid">
+    <div class="bento-card wide fade-in">
+      <h3>Multi-Modal Understanding</h3>
+      <p>Process text, images, audio, and code with a single unified model. No separate pipelines needed.</p>
+      <div class="bento-bars" id="bento-bars"></div>
+    </div>
+    <div class="bento-card fade-in">
+      <h3>Real-Time Streaming</h3>
+      <p>Token-by-token streaming responses for instant user experiences.</p>
+    </div>
+    <div class="bento-card fade-in">
+      <h3>Fine-Tuning</h3>
+      <p>Customize models on your data with just 100 examples. Train in minutes.</p>
+    </div>
+    <div class="bento-card wide fade-in">
+      <h3>Enterprise Security</h3>
+      <p>SOC 2 Type II certified. Data encrypted at rest and in transit. No training on your data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="demo-label fade-in">Try It</div>
+  <div class="demo-title fade-in">See Cortex in action</div>
+  <div class="demo-desc fade-in">Type a prompt below and watch the AI respond in real-time.</div>
+  <div class="demo-box fade-in">
+    <input class="demo-input" placeholder="Ask anything..." value="What is the future of AI?" id="demo-input">
+    <div class="demo-output" id="demo-output">
+      The future of AI is incredibly promising and multifaceted. We're seeing rapid advances in multi-modal models that can understand text, images, and audio simultaneously. Key trends include: more efficient models that run on edge devices, AI agents that can reason and take actions autonomously, and increasingly personalized AI assistants that adapt to individual needs.<span class="typing"></span>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="bento-label fade-in">Pricing</div>
+  <div class="bento-title fade-in">Simple, usage-based pricing</div>
+  <div class="pricing-grid">
+    <div class="price-card fade-in">
+      <div class="price-name">Developer</div>
+      <div class="price-desc">For side projects and prototypes</div>
+      <div class="price-amount">Free<span></span></div>
+      <ul class="price-features">
+        <li>10K tokens/day</li><li>3 models</li><li>Community support</li><li>Playground access</li>
+      </ul>
+      <button class="price-btn secondary">Get Started</button>
+    </div>
+    <div class="price-card featured fade-in">
+      <div class="price-name">Pro</div>
+      <div class="price-desc">For production applications</div>
+      <div class="price-amount">$49<span>/mo</span></div>
+      <ul class="price-features">
+        <li>1M tokens/day</li><li>All models</li><li>Priority support</li><li>Fine-tuning</li><li>Analytics</li><li>99.9% SLA</li>
+      </ul>
+      <button class="price-btn primary">Get Started</button>
+    </div>
+    <div class="price-card fade-in">
+      <div class="price-name">Enterprise</div>
+      <div class="price-desc">For large-scale deployments</div>
+      <div class="price-amount">Custom<span></span></div>
+      <ul class="price-features">
+        <li>Unlimited tokens</li><li>Custom models</li><li>Dedicated support</li><li>On-premise option</li><li>SSO / SAML</li><li>Custom SLA</li>
+      </ul>
+      <button class="price-btn secondary">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© 2026 Cortex AI Inc.</span>
+  <div style="display:flex;gap:20px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Status</a><a href="#">Twitter</a></div>
+</footer>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Counter animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.target);
+    const isFloat = target % 1 !== 0;
+    let current = 0;
+    const step = target / 40;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = isFloat ? current.toFixed(1) : Math.round(current);
+    }, 25);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.metric-value').forEach(el => counterObserver.observe(el));
+
+// Bento bars
+const bars = document.getElementById('bento-bars');
+[30,50,35,65,45,70,55,80,60,75].forEach((h, i) => {
+  const bar = document.createElement('div');
+  bar.className = 'bento-bar';
+  bar.style.height = h + 'px';
+  bar.style.animationDelay = (i * 50) + 'ms';
+  bars.appendChild(bar);
+});
+</script>
+</body>
+</html>

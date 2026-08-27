@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><body>
+<script>
+// Generate SUMMON icons and download them
+[16, 32, 48, 128].forEach(size => {
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Orange circle
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+  ctx.fillStyle = '#F97316';
+  ctx.fill();
+
+  // Lightning bolt
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  const s = size / 24; // scale factor
+  ctx.moveTo(13*s, 2*s);
+  ctx.lineTo(4*s, 13*s);
+  ctx.lineTo(11*s, 13*s);
+  ctx.lineTo(10*s, 22*s);
+  ctx.lineTo(20*s, 9*s);
+  ctx.lineTo(13*s, 9*s);
+  ctx.closePath();
+  ctx.fill();
+
+  // Download
+  const a = document.createElement('a');
+  a.download = `icon${size}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+});
+document.body.innerHTML = '<h1>Icons generated! Check your downloads folder.</h1>';
+</script>
+</body></html>

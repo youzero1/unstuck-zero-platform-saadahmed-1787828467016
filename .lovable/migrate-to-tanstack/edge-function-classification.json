@@ -1,0 +1,22 @@
+{"functions": [
+  {"name": "cancel-request", "classification": "internal-only", "signal": "invoked from src/components/SummonModal.tsx", "outcome": "migrated"},
+  {"name": "clarify-brief", "classification": "internal-only", "signal": "invoked from src/components/SummonModal.tsx", "outcome": "migrated"},
+  {"name": "debug-api-test", "classification": "unknown", "signal": "no internal call sites, no signature signal; manual debug endpoint", "outcome": "left"},
+  {"name": "debug-request", "classification": "unknown", "signal": "no internal call sites, no signature signal; manual debug endpoint", "outcome": "left"},
+  {"name": "deploy-app", "classification": "internal-only", "signal": "invoked from src/pages/Builder.tsx", "outcome": "migrated"},
+  {"name": "generate-code-architect", "classification": "internal-only", "signal": "invoked from src/hooks/useAIBuilder.ts", "outcome": "migrated"},
+  {"name": "generate-code-chain", "classification": "internal-only, custom response (SSE stream)", "signal": "raw fetch from src/hooks/useAIBuilder.ts", "outcome": "migrated"},
+  {"name": "generate-code", "classification": "internal-only, custom response (SSE stream)", "signal": "raw fetch from src/hooks/useAIBuilder.ts", "outcome": "migrated"},
+  {"name": "generate-questions", "classification": "internal-only", "signal": "invoked from src/components/RequirementsGathering.tsx", "outcome": "migrated"},
+  {"name": "generate-schema", "classification": "internal-only", "signal": "invoked from src/hooks/useProjectDatabase.ts", "outcome": "migrated"},
+  {"name": "github-push", "classification": "internal-only", "signal": "invoked from src/components/GitHubPushModal.tsx", "outcome": "migrated"},
+  {"name": "match-developer", "classification": "internal-only", "signal": "invoked from src/components/SummonModal.tsx", "outcome": "migrated"},
+  {"name": "provision-database", "classification": "internal-only", "signal": "invoked from src/hooks/useProjectDatabase.ts", "outcome": "migrated"},
+  {"name": "run-challenge", "classification": "internal-only", "signal": "invoked from src/hooks/useChallenges.ts", "outcome": "migrated"},
+  {"name": "run-migration", "classification": "unknown", "signal": "no internal call sites found; defaults to external", "outcome": "left"},
+  {"name": "security-issue-certificate", "classification": "internal-only", "signal": "invoked from src/hooks/useSecurityReview.ts", "outcome": "migrated"},
+  {"name": "trust-issue-receipt", "classification": "internal-only", "signal": "invoked from src/hooks/useAuditLog.ts", "outcome": "migrated"},
+  {"name": "trust-log-event", "classification": "internal-only", "signal": "invoked from src/hooks/useWorkPack.ts and src/hooks/useAuditLog.ts", "outcome": "migrated"},
+  {"name": "trust-verify-receipt", "classification": "internal-only", "signal": "invoked from src/pages/Verify.tsx", "outcome": "migrated"},
+  {"name": "waitlist-join", "classification": "internal-only", "signal": "invoked from src/pages/Waitlist.tsx", "outcome": "migrated"}
+]}

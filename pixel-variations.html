@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL Variations — Same Robot, Cleaned Up</title>
+<style>
+* { margin: 0; box-sizing: border-box; }
+body { background: #0A0A0A; color: #fff; font-family: 'Inter', system-ui, sans-serif; padding: 40px; }
+h1 { font-family: 'Pixelify Sans', monospace; font-size: 28px; text-align: center; color: #F97316; margin-bottom: 8px; }
+.subtitle { text-align: center; color: #888; margin-bottom: 40px; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1400px; margin: 0 auto; }
+.card { background: #1A1A1A; border: 2px solid #333; border-radius: 16px; padding: 24px 16px; text-align: center; }
+.card:hover { border-color: #F97316; }
+.card h2 { font-family: 'Pixelify Sans', monospace; color: #F97316; margin: 12px 0 4px; font-size: 16px; }
+.card p { color: #888; font-size: 12px; line-height: 1.4; }
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-top: 6px; }
+.tag-current { background: #333; color: #F97316; border: 1px solid #F97316; }
+.tag-new { background: #F97316; color: #000; }
+.sizes { display: flex; justify-content: center; gap: 16px; align-items: flex-end; margin-top: 10px; }
+.sizes .label { font-size: 9px; color: #555; text-align: center; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<h1>Same Robot, No Duck</h1>
+<p class="subtitle">All variations keep the antenna + robot body. Just tightened proportions, cleaner shapes.</p>
+
+<div class="grid" id="options"></div>
+
+<script>
+const ORANGE = '#F97316';
+const DARK_ORANGE = '#EA580C';
+const LIGHT_ORANGE = '#FB923C';
+const BLACK = '#111111';
+const WHITE_GLOW = '#FED7AA';
+const colorMap = { 1: ORANGE, 2: BLACK, 3: LIGHT_ORANGE, 4: DARK_ORANGE, 5: WHITE_GLOW };
+
+const designs = [
+  {
+    name: "Current",
+    desc: "The OG. Wide body, thin antenna, spread legs. The 'duck'.",
+    tag: "CURRENT", tagClass: "tag-current",
+    w: 14, h: 18,
+    grid: [
+      [0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+      [0,0,0,0,1,1,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,2,2,1,1,2,2,1,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,0,1,4,4,4,4,1,0,0,0,0],
+      [0,0,0,0,0,1,1,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,3,1,1,3,1,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,0,1,1,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,0,0,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "V1: Tight",
+    desc: "Same shape, tighter proportions. Narrower body, shorter antenna, legs closer together.",
+    tag: "CLEAN", tagClass: "tag-new",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,0,0,0,0,0,0],
+      [0,0,0,0,0,1,0,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,4,4,4,4,1,0,0,0],
+      [0,0,0,0,1,1,1,1,0,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,1,1,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,0,0,0,0,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "V2: Sturdy",
+    desc: "Wider head, thicker neck, stockier legs. More robot, less bird.",
+    tag: "SOLID", tagClass: "tag-new",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,0,0,0,0,0,0],
+      [0,0,0,0,0,1,0,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,4,4,4,4,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,3,3,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,1,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "V3: Rounded",
+    desc: "Rounder head shape, softer edges, friendly face. Antenna ball is bigger.",
+    tag: "FRIENDLY", tagClass: "tag-new",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,3,3,0,0,0,0,0,0],
+      [0,0,0,0,0,1,0,0,0,0,0,0],
+      [0,0,0,0,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,4,4,4,4,1,0,0,0],
+      [0,0,0,0,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,3,1,1,3,1,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,0,0,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "V4: Sharp",
+    desc: "Angular head, pointed antenna tip, sharp jawline. Aggressive but clean.",
+    tag: "EDGY", tagClass: "tag-new",
+    w: 12, h: 16,
+    grid: [
+      [0,0,0,0,0,3,3,0,0,0,0,0],
+      [0,0,0,0,0,0,1,0,0,0,0,0],
+      [0,0,0,0,0,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,4,4,1,1,0,0,0],
+      [0,0,0,0,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,3,3,1,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,0,0,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,0,0,0,0,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "V5: Compact",
+    desc: "Everything tighter. Shorter antenna, bigger head-to-body ratio. Chibi-style proportions.",
+    tag: "CUTE", tagClass: "tag-new",
+    w: 12, h: 14,
+    grid: [
+      [0,0,0,0,0,3,0,0,0,0,0,0],
+      [0,0,0,0,0,1,0,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,2,2,1,1,2,2,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,4,4,4,4,1,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,0,1,3,1,1,3,1,0,0,0],
+      [0,0,0,1,1,1,1,1,1,0,0,0],
+      [0,0,0,0,1,1,1,1,0,0,0,0],
+      [0,0,0,1,1,0,0,1,1,0,0,0],
+      [0,0,1,1,0,0,0,0,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "V6: Beefy",
+    desc: "Same antenna robot but THICC. Wide chest, strong arms hinted, planted feet.",
+    tag: "STRONG", tagClass: "tag-new",
+    w: 14, h: 16,
+    grid: [
+      [0,0,0,0,0,0,3,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+      [0,0,0,0,1,1,1,1,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,0,0,0,0],
+      [0,0,0,1,2,2,1,2,2,1,0,0,0,0],
+      [0,0,0,1,1,1,1,1,1,1,0,0,0,0],
+      [0,0,0,0,1,4,4,4,1,0,0,0,0,0],
+      [0,0,0,0,1,1,1,1,1,0,0,0,0,0],
+      [0,0,1,1,1,1,1,1,1,1,1,1,0,0],
+      [0,0,1,1,1,3,3,3,3,1,1,1,0,0],
+      [0,0,1,1,1,1,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+      [0,0,0,0,1,1,0,0,1,1,0,0,0,0],
+      [0,0,0,1,1,1,0,0,1,1,1,0,0,0],
+      [0,0,1,1,1,0,0,0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+  {
+    name: "V7: Sleek",
+    desc: "Taller, slimmer silhouette. Longer antenna, narrower frame. Elegant robot.",
+    tag: "SLIM", tagClass: "tag-new",
+    w: 10, h: 18,
+    grid: [
+      [0,0,0,0,3,0,0,0,0,0],
+      [0,0,0,0,1,0,0,0,0,0],
+      [0,0,0,0,1,0,0,0,0,0],
+      [0,0,0,1,1,1,1,0,0,0],
+      [0,0,1,1,1,1,1,1,0,0],
+      [0,0,1,2,1,1,2,1,0,0],
+      [0,0,1,1,1,1,1,1,0,0],
+      [0,0,0,4,4,4,4,0,0,0],
+      [0,0,0,0,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,0,0,0],
+      [0,0,1,1,3,3,1,1,0,0],
+      [0,0,1,1,1,1,1,1,0,0],
+      [0,0,0,1,1,1,1,0,0,0],
+      [0,0,0,0,1,1,0,0,0,0],
+      [0,0,0,1,1,1,1,0,0,0],
+      [0,0,0,1,0,0,1,0,0,0],
+      [0,0,1,1,0,0,1,1,0,0],
+      [0,0,0,0,0,0,0,0,0,0],
+    ]
+  },
+];
+
+function renderDesign(design, scale) {
+  const canvas = document.createElement('canvas');
+  canvas.width = design.w * scale;
+  canvas.height = design.h * scale;
+  canvas.style.imageRendering = 'pixelated';
+  const ctx = canvas.getContext('2d');
+  for (let y = 0; y < design.h; y++) {
+    for (let x = 0; x < design.w; x++) {
+      const v = design.grid[y][x];
+      if (v > 0) {
+        ctx.fillStyle = colorMap[v] || ORANGE;
+        ctx.fillRect(x * scale, y * scale, scale, scale);
+      }
+    }
+  }
+  return canvas;
+}
+
+const container = document.getElementById('options');
+designs.forEach(d => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.appendChild(renderDesign(d, 6));
+  
+  const h2 = document.createElement('h2');
+  h2.textContent = d.name;
+  card.appendChild(h2);
+  
+  const tag = document.createElement('span');
+  tag.className = 'tag ' + d.tagClass;
+  tag.textContent = d.tag;
+  card.appendChild(tag);
+  
+  const p = document.createElement('p');
+  p.style.marginTop = '6px';
+  p.textContent = d.desc;
+  card.appendChild(p);
+  
+  const sizes = document.createElement('div');
+  sizes.className = 'sizes';
+  sizes.style.marginTop = '12px';
+  [2, 3, 4].forEach(s => {
+    const wrap = document.createElement('div');
+    wrap.appendChild(renderDesign(d, s));
+    const label = document.createElement('div');
+    label.className = 'label';
+    label.textContent = s === 2 ? 'SM' : s === 3 ? 'MD' : 'LG';
+    wrap.appendChild(label);
+    sizes.appendChild(wrap);
+  });
+  card.appendChild(sizes);
+  
+  container.appendChild(card);
+});
+</script>
+</body>
+</html>

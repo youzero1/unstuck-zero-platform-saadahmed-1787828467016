@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+/* 36x24 aspect ratio = 3:2 landscape */
+.poster {
+  width: 1800px;
+  height: 1200px;
+  background: #0A0A0A;
+  position: relative;
+  overflow: hidden;
+}
+
+.poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(249,115,22,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249,115,22,0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: 1;
+}
+
+.glow-bottom {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 500px;
+  background: radial-gradient(ellipse, rgba(249,115,22,0.18) 0%, transparent 70%);
+  z-index: 1;
+}
+
+.glow-top {
+  position: absolute;
+  top: -150px;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(249,115,22,0.07) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 60px 80px;
+  text-align: center;
+}
+
+.headline {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 140px;
+  font-weight: 700;
+  color: #F97316;
+  letter-spacing: 12px;
+  line-height: 1;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 38px;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 4px;
+  margin-bottom: 50px;
+  opacity: 0.9;
+}
+.tagline strong { color: #F97316; font-weight: 600; }
+
+.divider {
+  width: 140px;
+  height: 2px;
+  background: #F97316;
+  margin: 0 auto 50px;
+  opacity: 0.5;
+}
+
+.features {
+  display: flex;
+  gap: 80px;
+  margin-bottom: 50px;
+}
+
+.feature { text-align: center; }
+
+.feature-icon {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 32px;
+  color: #F97316;
+  margin-bottom: 8px;
+}
+
+.feature-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  opacity: 0.7;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.url {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 52px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+.url span { color: #F97316; }
+
+.sub-url {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #555;
+  letter-spacing: 2px;
+}
+
+/* Corner accents */
+.corner { position: absolute; z-index: 10; }
+.corner-tl { top: 30px; left: 30px; }
+.corner-tr { top: 30px; right: 30px; }
+.corner-bl { bottom: 30px; left: 30px; }
+.corner-br { bottom: 30px; right: 30px; }
+.corner-h { width: 50px; height: 2px; background: #F97316; opacity: 0.3; }
+.corner-v { width: 2px; height: 50px; background: #F97316; opacity: 0.3; }
+
+.badge {
+  position: absolute;
+  bottom: 36px;
+  right: 40px;
+  z-index: 10;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 13px;
+  color: #F97316;
+  opacity: 0.35;
+  letter-spacing: 3px;
+}
+
+.unstuck {
+  position: absolute;
+  bottom: 36px;
+  left: 40px;
+  z-index: 10;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #555;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="poster" id="poster">
+  <div class="glow-bottom"></div>
+  <div class="glow-top"></div>
+  
+  <div class="corner corner-tl"><div class="corner-h"></div><div class="corner-v"></div></div>
+  <div class="corner corner-tr" style="text-align:right"><div class="corner-h" style="margin-left:auto"></div><div class="corner-v" style="margin-left:auto"></div></div>
+  <div class="corner corner-bl" style="display:flex;flex-direction:column;justify-content:flex-end"><div class="corner-v"></div><div class="corner-h"></div></div>
+  <div class="corner corner-br" style="display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end"><div class="corner-v"></div><div class="corner-h"></div></div>
+  
+  <div class="content">
+    <canvas id="mascot" width="168" height="216" style="image-rendering:pixelated;margin-bottom:30px"></canvas>
+    <div class="headline">SUMMON</div>
+    <div class="tagline">Build with AI. Stuck? <strong>Summon a dev.</strong></div>
+    <div class="divider"></div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">&lt;/&gt;</div>
+        <div class="feature-label">AI Code Builder</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">//</div>
+        <div class="feature-label">Live Dev Marketplace</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">^</div>
+        <div class="feature-label">One-Click Deploy</div>
+      </div>
+    </div>
+    <div class="url"><span>summon</span>.dev</div>
+    <div class="sub-url">Code anywhere. Summon everywhere. Ship in minutes.</div>
+  </div>
+  
+  <div class="badge">SUMMON.DEV</div>
+  <div class="unstuck">AN UNSTUCK LABS PRODUCT</div>
+</div>
+
+<script>
+const canvas = document.getElementById('mascot');
+const ctx = canvas.getContext('2d');
+const colorMap = { 1: '#F97316', 2: '#111111', 3: '#FB923C', 4: '#EA580C' };
+const grid = [
+  [0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,0,0,0,0],
+  [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+  [0,0,0,1,2,2,1,1,2,2,1,0,0,0],
+  [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+  [0,0,0,0,1,4,4,4,4,1,0,0,0,0],
+  [0,0,0,0,0,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+  [0,0,1,1,1,3,1,1,3,1,1,1,0,0],
+  [0,0,1,1,1,1,1,1,1,1,1,1,0,0],
+  [0,0,0,1,1,1,1,1,1,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,0,0,0,0],
+  [0,0,0,1,1,0,0,0,0,1,1,0,0,0],
+  [0,0,0,1,1,0,0,0,0,1,1,0,0,0],
+  [0,0,1,1,1,0,0,0,0,1,1,1,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+];
+const px = 12;
+for (let y = 0; y < 18; y++) {
+  for (let x = 0; x < 14; x++) {
+    if (grid[y][x] > 0) {
+      ctx.fillStyle = colorMap[grid[y][x]];
+      ctx.fillRect(x * px, y * px, px, px);
+    }
+  }
+}
+</script>
+</body>
+</html>

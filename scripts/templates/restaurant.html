@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Oak — Fine Dining</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0C0A09; --surface: #1C1917; --surface2: #292524;
+  --text: #FAFAF9; --text2: #A8A29E; --text3: #78716C;
+  --amber: #B45309; --amber2: #D97706; --amber3: #FDE68A;
+  --border: #292524;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--text); font-family: var(--sans); overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; }
+.fade-in { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+section { position: relative; z-index: 1; }
+
+/* Nav */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 0; background: rgba(12,10,9,.7); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,.05); }
+.nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { text-decoration: none; color: var(--text2); font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; }
+.nav-links a:hover { color: var(--amber2); }
+.nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 2px; }
+.nav-logo span { color: var(--amber2); }
+.reserve-btn { padding: 10px 24px; border-radius: 4px; background: var(--amber); color: white; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border: none; cursor: pointer; transition: all .15s; text-decoration: none; }
+.reserve-btn:hover { background: var(--amber2); }
+
+/* Hero */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,10,9,.3) 0%, rgba(12,10,9,.7) 50%, var(--bg) 100%); }
+.hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #1a0f00, #2d1800, #1a0f00); }
+.hero-content { position: relative; z-index: 2; }
+.hero-est { font-size: 12px; letter-spacing: 6px; text-transform: uppercase; color: var(--amber2); margin-bottom: 24px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(48px, 10vw, 96px); font-weight: 400; letter-spacing: -1px; line-height: 1; margin-bottom: 20px; }
+.hero-divider { width: 60px; height: 1px; background: var(--amber); margin: 24px auto; }
+.hero-sub { font-size: 16px; color: var(--text2); font-family: var(--serif); font-style: italic; letter-spacing: .5px; }
+.scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text3); }
+
+/* Menu */
+.menu { max-width: 800px; margin: 0 auto; padding: 100px 24px; }
+.section-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--amber2); text-align: center; margin-bottom: 12px; }
+.section-title { font-family: var(--serif); font-size: clamp(32px, 5vw, 48px); text-align: center; margin-bottom: 48px; font-weight: 400; }
+.menu-category { margin-bottom: 48px; }
+.menu-cat-title { font-family: var(--serif); font-size: 20px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); color: var(--amber3); }
+.menu-item { display: flex; align-items: baseline; margin-bottom: 18px; }
+.menu-item-info { flex: 1; }
+.menu-item-name { font-family: var(--serif); font-size: 17px; margin-bottom: 2px; }
+.menu-item-desc { font-size: 13px; color: var(--text3); font-style: italic; }
+.menu-dots { flex: 1; border-bottom: 1px dotted var(--border); margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px; }
+.menu-price { font-size: 16px; font-weight: 600; color: var(--amber2); white-space: nowrap; }
+
+/* Reservation */
+.reservation { max-width: 600px; margin: 0 auto; padding: 100px 24px; }
+.res-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: span 2; }
+.form-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text3); }
+.form-input { padding: 14px 16px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; font-family: var(--sans); outline: none; transition: border-color .15s; }
+.form-input:focus { border-color: var(--amber); }
+select.form-input { appearance: none; cursor: pointer; }
+textarea.form-input { resize: none; min-height: 80px; }
+.form-submit { grid-column: span 2; padding: 16px; border-radius: 6px; background: var(--amber); color: white; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: all .15s; margin-top: 8px; }
+.form-submit:hover { background: var(--amber2); }
+
+/* Gallery */
+.gallery { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 200px 200px; gap: 12px; }
+.gallery-item { border-radius: 8px; overflow: hidden; position: relative; }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-img { width: 100%; height: 100%; transition: transform .4s; }
+.gallery-item:hover .gallery-img { transform: scale(1.03); }
+
+/* Hours */
+.hours { padding: 80px 24px; text-align: center; }
+.hours-grid { display: flex; justify-content: center; gap: 48px; margin-top: 32px; }
+.hours-item h4 { font-family: var(--serif); font-size: 16px; margin-bottom: 8px; }
+.hours-item p { font-size: 14px; color: var(--text2); }
+
+/* Footer */
+.footer { padding: 48px 24px; border-top: 1px solid var(--border); text-align: center; }
+.footer-logo { font-family: var(--serif); font-size: 24px; margin-bottom: 16px; }
+.footer-addr { font-size: 13px; color: var(--text3); margin-bottom: 8px; }
+.footer-copy { font-size: 11px; color: var(--text3); margin-top: 24px; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .res-form { grid-template-columns: 1fr; }
+  .form-group.full, .form-submit { grid-column: span 1; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item.tall { grid-row: span 1; }
+  .hours-grid { flex-direction: column; gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <div class="nav-logo">Ember <span>&</span> Oak</div>
+    <div style="display:flex;align-items:center;gap:24px">
+      <a href="#hours" style="text-decoration:none;color:var(--text2);font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase">Hours</a>
+      <a href="#reserve" class="reserve-btn">Reserve</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-est">Est. 2019 · New York City</div>
+    <h1>Ember & Oak</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Contemporary American cuisine with seasonal ingredients</p>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-label fade-in">Our Menu</div>
+  <div class="section-title fade-in">Seasonal Selections</div>
+
+  <div class="menu-category fade-in">
+    <div class="menu-cat-title">Starters</div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Burrata & Stone Fruit</div><div class="menu-item-desc">Aged balsamic, basil oil, grilled sourdough</div></div><div class="menu-dots"></div><div class="menu-price">$22</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Hamachi Crudo</div><div class="menu-item-desc">Yuzu, jalapeño, cilantro, crispy shallot</div></div><div class="menu-dots"></div><div class="menu-price">$26</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Roasted Bone Marrow</div><div class="menu-item-desc">Herb gremolata, capers, brioche toast</div></div><div class="menu-dots"></div><div class="menu-price">$24</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Foie Gras Torchon</div><div class="menu-item-desc">Fig compote, toasted hazelnuts, Sauternes gel</div></div><div class="menu-dots"></div><div class="menu-price">$34</div></div>
+  </div>
+
+  <div class="menu-category fade-in">
+    <div class="menu-cat-title">Main Courses</div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Dry-Aged Ribeye 16oz</div><div class="menu-item-desc">Bone-in, truffle butter, charred broccolini</div></div><div class="menu-dots"></div><div class="menu-price">$68</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Pan-Seared Halibut</div><div class="menu-item-desc">Fennel purée, saffron broth, manila clams</div></div><div class="menu-dots"></div><div class="menu-price">$52</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Duck Breast</div><div class="menu-item-desc">Cherry gastrique, turnip gratin, wilted greens</div></div><div class="menu-dots"></div><div class="menu-price">$48</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Wild Mushroom Risotto</div><div class="menu-item-desc">Porcini, truffle oil, aged Parmigiano, herbs</div></div><div class="menu-dots"></div><div class="menu-price">$38</div></div>
+  </div>
+
+  <div class="menu-category fade-in">
+    <div class="menu-cat-title">Desserts</div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Dark Chocolate Fondant</div><div class="menu-item-desc">Salted caramel core, vanilla bean ice cream</div></div><div class="menu-dots"></div><div class="menu-price">$18</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Crème Brûlée</div><div class="menu-item-desc">Madagascar vanilla, caramelized sugar</div></div><div class="menu-dots"></div><div class="menu-price">$16</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Seasonal Tart</div><div class="menu-item-desc">Chef's selection of seasonal fruits, chantilly</div></div><div class="menu-dots"></div><div class="menu-price">$16</div></div>
+  </div>
+</section>
+
+<section class="reservation" id="reserve">
+  <div class="section-label fade-in">Reservations</div>
+  <div class="section-title fade-in">Book a Table</div>
+  <form class="res-form fade-in" onsubmit="event.preventDefault(); alert('Reservation confirmed! We look forward to seeing you.');">
+    <div class="form-group"><label class="form-label">Name</label><input class="form-input" type="text" placeholder="Your name" required></div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="you@email.com" required></div>
+    <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" required></div>
+    <div class="form-group"><label class="form-label">Time</label><select class="form-input" required><option value="">Select time</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option></select></div>
+    <div class="form-group"><label class="form-label">Party Size</label><select class="form-input" required><option value="">Guests</option><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option><option>7-8 Guests</option></select></div>
+    <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" placeholder="(555) 000-0000"></div>
+    <div class="form-group full"><label class="form-label">Special Requests</label><textarea class="form-input" placeholder="Allergies, celebrations, seating preferences..."></textarea></div>
+    <button class="form-submit" type="submit">Request Reservation</button>
+  </form>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-label fade-in">Gallery</div>
+  <div class="section-title fade-in">The Experience</div>
+  <div class="gallery-grid fade-in">
+    <div class="gallery-item tall"><div class="gallery-img" style="background:linear-gradient(135deg, #2d1800, #4a2c17); height:100%;"></div></div>
+    <div class="gallery-item"><div class="gallery-img" style="background:linear-gradient(135deg, #1a0f00, #3d2512); height:100%;"></div></div>
+    <div class="gallery-item"><div class="gallery-img" style="background:linear-gradient(135deg, #1c1312, #382420); height:100%;"></div></div>
+    <div class="gallery-item"><div class="gallery-img" style="background:linear-gradient(135deg, #2a1f0e, #453218); height:100%;"></div></div>
+    <div class="gallery-item"><div class="gallery-img" style="background:linear-gradient(135deg, #1a1510, #362a1c); height:100%;"></div></div>
+  </div>
+</section>
+
+<section class="hours" id="hours">
+  <div class="section-label fade-in">Visit Us</div>
+  <div class="section-title fade-in">Hours & Location</div>
+  <div class="hours-grid fade-in">
+    <div class="hours-item"><h4>Dinner</h4><p>Tues — Sat: 5:30 PM — 10:30 PM</p></div>
+    <div class="hours-item"><h4>Brunch</h4><p>Sat — Sun: 11:00 AM — 2:30 PM</p></div>
+    <div class="hours-item"><h4>Bar</h4><p>Tues — Sat: 4:00 PM — 12:00 AM</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">Ember & Oak</div>
+  <div class="footer-addr">142 West Broadway, Tribeca<br>New York, NY 10013</div>
+  <div class="footer-addr">(212) 555-0182 · hello@emberandoak.com</div>
+  <div class="footer-copy">© 2026 Ember & Oak. All rights reserved.</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

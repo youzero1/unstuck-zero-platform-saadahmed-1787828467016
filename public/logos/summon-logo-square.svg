@@ -1,0 +1,47 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <radialGradient id="bgGradientSquare" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" style="stop-color:#1A1A1A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0A0A0A;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="orangeGradientSquare" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F97316;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EA580C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main background -->
+  <rect width="200" height="200" rx="20" fill="url(#bgGradientSquare)"/>
+  
+  <!-- PIXEL Mascot (centered and larger) -->
+  <g transform="translate(84, 40)">
+    <!-- PIXEL robot body -->
+    <rect x="0" y="24" width="32" height="32" fill="url(#orangeGradientSquare)"/>
+    <!-- PIXEL robot head -->
+    <rect x="4" y="8" width="24" height="24" fill="url(#orangeGradientSquare)"/>
+    <!-- Eyes -->
+    <rect x="8" y="12" width="4" height="4" fill="#000"/>
+    <rect x="20" y="12" width="4" height="4" fill="#000"/>
+    <!-- Mouth -->
+    <rect x="12" y="20" width="8" height="2" fill="#000"/>
+    <!-- Antenna -->
+    <rect x="14" y="4" width="4" height="8" fill="url(#orangeGradientSquare)"/>
+    <rect x="12" y="0" width="8" height="4" fill="url(#orangeGradientSquare)"/>
+    <!-- Arms -->
+    <rect x="-8" y="28" width="12" height="8" fill="url(#orangeGradientSquare)"/>
+    <rect x="28" y="28" width="12" height="8" fill="url(#orangeGradientSquare)"/>
+    <!-- Legs -->
+    <rect x="4" y="56" width="8" height="12" fill="url(#orangeGradientSquare)"/>
+    <rect x="20" y="56" width="8" height="12" fill="url(#orangeGradientSquare)"/>
+  </g>
+  
+  <!-- SUMMON Text -->
+  <text x="100" y="135" font-family="'Inter', system-ui, sans-serif" font-size="24" font-weight="bold" fill="url(#orangeGradientSquare)" text-anchor="middle">SUMMON</text>
+  
+  <!-- Tagline -->
+  <text x="100" y="155" font-family="Inter, sans-serif" font-size="10" fill="#888" text-anchor="middle">AI Dev Platform</text>
+  
+  <!-- Code brackets decoration -->
+  <text x="100" y="180" font-family="'Inter', system-ui, sans-serif" font-size="16" fill="url(#orangeGradientSquare)" text-anchor="middle">&lt; / &gt;</text>
+</svg>
